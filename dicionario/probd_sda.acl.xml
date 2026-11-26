@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database name="probd_sda" schema="acl" type="PostgreSQL - 9.5.3">
+   <tables>
+      <table name="tb_papel" remarks="" schema="acl" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_papel" nullable="false" remarks="" size="10" type="int4">
+            <child column="id_papel_usuario_finalizacao" foreignKey="rr_atual_cad_prod_papel_usuario" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor"/>
+            <child column="id_papel_usuario_conclusao" foreignKey="rr_atual_cad_prod_nucleo_papel_usuario" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor_nucleo"/>
+            <child column="id_papel" foreignKey="tb_enquadramento_legal_papel_papel" implied="false" onDeleteCascade="false" table="tb_enquadramento_legal_papel"/>
+            <child column="id_papel" foreignKey="tb_lista_email_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_lista_email"/>
+            <child column="id_papel" foreignKey="tb_papel_grupo_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_papel_grupo"/>
+            <child column="membro_do_grupo" foreignKey="tb_papel_grupo_membro_do_grupo_fk" implied="false" onDeleteCascade="false" table="tb_papel_grupo"/>
+            <child column="id_papel" foreignKey="tb_parametro_func_papel_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_parametro_func_papel"/>
+            <child column="id_papel" foreignKey="tb_processo_documento_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_papel" foreignKey="tb_processo_localizacao_ibpm_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_processo_localizacao_ibpm"/>
+            <child column="id_papel" foreignKey="tb_tipo_modelo_documento_papel_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento_papel"/>
+            <child column="id_papel" foreignKey="tb_tipo_processo_documento_papel_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_processo_documento_papel"/>
+            <child column="id_papel" foreignKey="tb_usuario_localizacao_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_localizacao"/>
+            <child column="id_papel" foreignKey="tb_usuario_papel_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_usuario_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="in_condicional" nullable="true" remarks="" size="1" type="bool"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_identificador" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_nome" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" defaultValue="true" digits="0" id="4" name="in_ativo" nullable="false" remarks="" size="1" type="bool"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="5" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_envio_contingencia" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_papel" sequenceNumberInPK="1"/>
+         <index name="tb_papel_pkey" unique="true">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="idx_tb_papel_ds_nome" unique="false">
+            <column ascending="true" name="ds_nome"/>
+         </index>
+         <index name="tb_papel_ds_identificador_key" unique="true">
+            <column ascending="true" name="ds_identificador"/>
+         </index>
+      </table>
+      <table name="tb_papel_grupo" remarks="" schema="acl" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_papel" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_papel" foreignKey="tb_papel_grupo_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="membro_do_grupo" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_papel" foreignKey="tb_papel_grupo_membro_do_grupo_fk" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <primaryKey column="id_papel" sequenceNumberInPK="1"/>
+         <primaryKey column="membro_do_grupo" sequenceNumberInPK="2"/>
+         <index name="tb_papel_grupo_pkey" unique="true">
+            <column ascending="true" name="id_papel"/>
+            <column ascending="true" name="membro_do_grupo"/>
+         </index>
+         <index name="papelgrupo_membrodogrupo_idx" unique="false">
+            <column ascending="true" name="membro_do_grupo"/>
+         </index>
+      </table>
+      <table name="tb_permissao" remarks="" schema="acl" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_permissao" nullable="false" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="1" name="ds_acao" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_alvo" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_destinatario" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_discriminador" nullable="true" remarks="" size="255" type="varchar"/>
+         <primaryKey column="id_permissao" sequenceNumberInPK="1"/>
+         <index name="tb_permissao_pkey" unique="true">
+            <column ascending="true" name="id_permissao"/>
+         </index>
+      </table>
+      <table name="tb_usuario_login" remarks="" schema="acl" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_usuario" nullable="false" remarks="" size="10" type="int4">
+            <child column="id_usuario_cadastro" foreignKey="rr_ata_usuario_cad" implied="false" onDeleteCascade="false" table="tb_ata"/>
+            <child column="id_usuario_abertura" foreignKey="rr_etapa_usuario_abertura" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral"/>
+            <child column="id_usuario_criacao" foreignKey="rr_etapa_usuario_criacao" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral"/>
+            <child column="id_usuario_fechamento" foreignKey="rr_etapa_usuario_fechamento" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral"/>
+            <child column="id_usuario_ultima_alteracao" foreignKey="rr_etapa_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral"/>
+            <child column="id_usuario_finalizacao" foreignKey="rr_atual_cad_produtor_usuario_fin" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor"/>
+            <child column="id_usuario_conclusao" foreignKey="rr_atual_cad_prod_nucleo_usuario" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor_nucleo"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_cfoc_usuario_login" implied="false" onDeleteCascade="false" table="tb_cfoc"/>
+            <child column="id_usuario_emissao" foreignKey="rr_cfoc_usuario_login2" implied="false" onDeleteCascade="false" table="tb_cfoc"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_geo_usuario_atu" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_geo_usuario_cad" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+            <child column="id_usuario_alteracao" foreignKey="rr_faixa_usuario_modificacao" implied="false" onDeleteCascade="false" table="tb_estratificacao_nucleo"/>
+            <child column="id_usuario_abertura" foreignKey="rr_etapa_usuario_abertura" implied="false" onDeleteCascade="false" table="tb_etapa_vacinacao"/>
+            <child column="id_usuario_fechamento" foreignKey="rr_etapa_usuario_fechamento" implied="false" onDeleteCascade="false" table="tb_etapa_vacinacao"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_gta_usuario_cad" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_gta_oe_usuario_cad" implied="false" onDeleteCascade="false" table="tb_gta_origem_outro_estado"/>
+            <child column="id_usuario" foreignKey="tb_processo_evento_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_processo_evento"/>
+            <child column="id_usuario" foreignKey="tb_usuario_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+            <child column="id_usuario" foreignKey="tb_usuario_papel_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_usuario_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_email" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_login" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_nome" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_senha" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="in_ativo" nullable="true" remarks="" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_assinatura_usuario" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_cert_chain_usuario" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_senha_anterior" nullable="true" remarks="" size="100" type="varchar"/>
+         <primaryKey column="id_usuario" sequenceNumberInPK="1"/>
+         <index name="tb_usuario_pkey" unique="true">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_usuario_login_ds_nome" unique="false">
+            <column ascending="true" name="ds_nome"/>
+         </index>
+         <index name="tb_usuario_ds_login_key" unique="true">
+            <column ascending="true" name="ds_login"/>
+         </index>
+      </table>
+      <table name="tb_usuario_papel" remarks="" schema="acl" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_usuario" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="tb_usuario_papel_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_usuario_login"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_papel" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_papel" foreignKey="tb_usuario_papel_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <primaryKey column="id_usuario" sequenceNumberInPK="1"/>
+         <primaryKey column="id_papel" sequenceNumberInPK="2"/>
+         <index name="tb_usuario_papel_pkey" unique="true">
+            <column ascending="true" name="id_usuario"/>
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="usuariopapel_idpapel_idx" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+      </table>
+   </tables>
+</database>

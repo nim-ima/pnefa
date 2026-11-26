@@ -1,0 +1,800 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database name="probd_sda" schema="arrecadacao" type="PostgreSQL - 9.5.3">
+   <tables>
+      <table name="tb_arquivo_retorno" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_arquivo_retorno'::regclass)" digits="0" id="0" name="id_arquivo_retorno" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_arquivo_retorno" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="bt_arquivo_retorno" nullable="false" remarks="" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="4" name="in_pagamento_verificado" nullable="false" remarks="" size="1" type="varchar"/>
+         <primaryKey column="id_arquivo_retorno" sequenceNumberInPK="1"/>
+         <index name="pk_arquivo_retorno" unique="true">
+            <column ascending="true" name="id_arquivo_retorno"/>
+         </index>
+      </table>
+      <table name="tb_boleto" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_boleto'::regclass)" digits="0" id="0" name="id_boleto" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_boleto" foreignKey="fk_dec_cap_leite_boleto" implied="false" onDeleteCascade="false" table="tb_declaracao_captacao_leite"/>
+            <child column="id_boleto" foreignKey="fk_evento_agropecuario_id_boleto" implied="false" onDeleteCascade="false" table="tb_evento_agropecuario"/>
+            <child column="id_boleto" foreignKey="fk_gta_id_boleto" implied="false" onDeleteCascade="false" table="tb_gta"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_boleto_pagador" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_boleto_pagador" foreignKey="fk_boleto_id_boleto_pagador" implied="false" onDeleteCascade="false" table="tb_boleto_pagador"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_boleto_beneficiario" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_boleto_beneficiario" foreignKey="fk_boleto_id_boleto_beneficiario" implied="false" onDeleteCascade="false" table="tb_boleto_beneficiario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_recolhimento_taxas" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_recolhimento_taxas" foreignKey="fk_boleto_id_recolhimento_taxas" implied="false" onDeleteCascade="false" table="tb_recolhimento_taxas"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="nr_boleto" nullable="false" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_codigo_barras" nullable="true" remarks="" size="52" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_linha_digitavel" nullable="true" remarks="" size="47" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="st_boleto" nullable="false" remarks="N - Novo, A - Aberto, U - Pago Usuário, P - Pago, C - Cancelado" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="2" id="8" name="vl_boleto" nullable="false" remarks="" size="15" type="numeric"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_vencimento" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="10" name="dt_emissao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="11" name="dt_pagamento" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_boleto_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="13" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="14" name="id_usuario_atualizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_boleto_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="15" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="16" name="nr_ano_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="17" name="nr_mes_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="18" name="id_uad_emissao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_uad" foreignKey="fk_boleto_id_uad_emissao" implied="false" onDeleteCascade="false" table="tb_uad"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="19" name="id_usuario_emissao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_boleto_id_usuario_emissao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="20" name="dt_pagamento_usuario" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_boleto" sequenceNumberInPK="1"/>
+         <index name="pk_boleto" unique="true">
+            <column ascending="true" name="id_boleto"/>
+         </index>
+         <index name="idx_boleto_id_boleto_beneficiario" unique="false">
+            <column ascending="true" name="id_boleto_beneficiario"/>
+         </index>
+         <index name="idx_boleto_id_boleto_pagador" unique="false">
+            <column ascending="true" name="id_boleto_pagador"/>
+         </index>
+         <index name="idx_boleto_id_recolhimento_taxas" unique="false">
+            <column ascending="true" name="id_recolhimento_taxas"/>
+         </index>
+         <index name="idx_boleto_id_uad_emissao" unique="false">
+            <column ascending="true" name="id_uad_emissao"/>
+         </index>
+         <index name="idx_boleto_id_usr_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+         <index name="idx_boleto_id_usr_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_boleto_id_usuario_emissao" unique="false">
+            <column ascending="true" name="id_usuario_emissao"/>
+         </index>
+         <index name="uc_boleto_nr_boleto" unique="true">
+            <column ascending="true" name="nr_boleto"/>
+         </index>
+      </table>
+      <table name="tb_boleto_beneficiario" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_boleto_beneficiario'::regclass)" digits="0" id="0" name="id_boleto_beneficiario" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_boleto_beneficiario" foreignKey="fk_boleto_id_boleto_beneficiario" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_convenio_fundo" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_convenio_fundo" foreignKey="fk_beneficiario_id_convenio_fundo" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="nr_carteira_cobranca" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_variacao_carteira_cobranca" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_agencia" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_conta_corrente" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="6" name="cd_cliente" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_tipo_endereco" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_logradouro" nullable="true" remarks="" size="60" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="nm_bairro" nullable="true" remarks="" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_municipio" nullable="true" remarks="" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="cd_municipio" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="12" name="sg_estado" nullable="true" remarks="" size="2" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="13" name="nr_cep" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="14" name="in_comprovacao" nullable="true" remarks="" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="15" name="nr_contrato_cobranca" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_boleto_beneficiario" sequenceNumberInPK="1"/>
+         <index name="pk_boleto_beneficiario" unique="true">
+            <column ascending="true" name="id_boleto_beneficiario"/>
+         </index>
+         <index name="idx_beneficiario_id_convenio_fundo" unique="false">
+            <column ascending="true" name="id_convenio_fundo"/>
+         </index>
+      </table>
+      <table name="tb_boleto_pagador" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_boleto_pagador'::regclass)" digits="0" id="0" name="id_boleto_pagador" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_boleto_pagador" foreignKey="fk_boleto_id_boleto_pagador" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_pessoa_contribuinte" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_pessoa" foreignKey="fk_pagador_id_pessoa_contribuinte" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="cd_tipo_inscricao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_inscricao" nullable="false" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_pagador" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_endereco" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_bairro" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_cep" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_municipio" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="cd_municipio" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="10" name="sg_estado" nullable="false" remarks="" size="2" type="varchar"/>
+         <primaryKey column="id_boleto_pagador" sequenceNumberInPK="1"/>
+         <index name="pk_boleto_pagador" unique="true">
+            <column ascending="true" name="id_boleto_pagador"/>
+         </index>
+         <index name="idx_pagador_id_pes_contribuinte" unique="false">
+            <column ascending="true" name="id_pessoa_contribuinte"/>
+         </index>
+      </table>
+      <table name="tb_classificacao_receita" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_classificacao_receita'::regclass)" digits="0" id="0" name="id_classificacao_receita" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_classificacao_receita" foreignKey="rr_receita_classificacao" implied="false" onDeleteCascade="false" table="tb_receita"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_classificacao_receita" nullable="false" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_classificacao_receita" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_classificacao_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="6" name="dt_envio_contingencia" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_classificacao_receita" sequenceNumberInPK="1"/>
+         <index name="pk_classificacao_receita" unique="true">
+            <column ascending="true" name="id_classificacao_receita"/>
+         </index>
+         <index name="idx_tb_classificacao_receita_id_usuario_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+      </table>
+      <table name="tb_contribuinte" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_contribuinte'::regclass)" digits="0" id="0" name="id_contribuinte" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_contribuinte" foreignKey="rr_dae_contribuinte" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_contribuinte" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_endereco" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_identificacao" nullable="false" remarks="" size="18" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_telefone" nullable="true" remarks="" size="13" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_municipio" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_municipio" foreignKey="rr_contribuinte_municipio" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="id_tipo_identificacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_tipo_identificacao" foreignKey="rr_contribuinte_tipo_identificacao" implied="false" onDeleteCascade="false" table="tb_tipo_identificacao"/>
+         </column>
+         <primaryKey column="id_contribuinte" sequenceNumberInPK="1"/>
+         <index name="pk_contribuinte" unique="true">
+            <column ascending="true" name="id_contribuinte"/>
+         </index>
+         <index name="contribuinte_idtipoidenti_idx" unique="false">
+            <column ascending="true" name="id_tipo_identificacao"/>
+         </index>
+         <index name="idx_contribuinte_nm_contribuinte" unique="false">
+            <column ascending="true" name="nm_contribuinte"/>
+         </index>
+         <index name="idx_contribuinte_nm_contribuinte_ascii" unique="false"/>
+         <index name="idx_tb_contribuinte_id_municipio" unique="false">
+            <column ascending="true" name="id_municipio"/>
+         </index>
+      </table>
+      <table name="tb_convenio_fundo" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_convenio_fundo'::regclass)" digits="0" id="0" name="id_convenio_fundo" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_convenio_fundo" foreignKey="fk_beneficiario_id_convenio_fundo" implied="false" onDeleteCascade="false" table="tb_boleto_beneficiario"/>
+            <child column="id_convenio_fundo" foreignKey="fk_gta_id_convenio_fundo" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_convenio_fundo_privado" foreignKey="pk_item_receita_id_convenio_privado" implied="false" onDeleteCascade="false" table="tb_item_receita"/>
+            <child column="id_convenio_fundo_publico" foreignKey="pk_item_receita_id_convenio_publico" implied="false" onDeleteCascade="false" table="tb_item_receita"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_fundo_arrecadacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_fundo_arrecadacao" foreignKey="fk_convenio_id_fundo_arrecadacao" implied="false" onDeleteCascade="false" table="tb_fundo_arrecadacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_convenio_fundo" nullable="false" remarks="" size="60" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_convenio" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_carteira" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_variacao_carteira" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_tipo_titulo_cobranca" nullable="false" remarks="" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_titulo_cobranca" nullable="false" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_campo_livre" nullable="false" remarks="" size="25" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="cd_tipo_conta_caucao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="10" name="ds_mensagem_bloqueto" nullable="false" remarks="" size="220" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="11" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_convenio_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="13" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="14" name="id_usuario_atualizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_convenio_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="15" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="16" name="sq_nr_boleto_convenio" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_convenio_fundo" sequenceNumberInPK="1"/>
+         <index name="pk_convenio_fundo" unique="true">
+            <column ascending="true" name="id_convenio_fundo"/>
+         </index>
+         <index name="idx_convenio_id_fundo_arrecadacao" unique="false">
+            <column ascending="true" name="id_fundo_arrecadacao"/>
+         </index>
+         <index name="idx_convenio_id_usr_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_convenio_id_usr_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+      </table>
+      <table name="tb_dae" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_dae'::regclass)" digits="0" id="0" name="id_dae" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_dae" foreignKey="rr_cfo_dae" implied="false" onDeleteCascade="false" table="tb_cfo"/>
+            <child column="id_dae" foreignKey="rr_cfoc_dae" implied="false" onDeleteCascade="false" table="tb_cfoc"/>
+            <child column="id_dae" foreignKey="fk_dec_cap_leite_dae" implied="false" onDeleteCascade="false" table="tb_declaracao_captacao_leite"/>
+            <child column="id_dae" foreignKey="fk_id_dae" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+            <child column="id_dae" foreignKey="rr_evento_agropecuario_dae" implied="false" onDeleteCascade="false" table="tb_evento_agropecuario"/>
+            <child column="id_dae" foreignKey="rr_form_vend_hab_dae" implied="false" onDeleteCascade="false" table="tb_form_vendido_habilitado"/>
+            <child column="id_dae" foreignKey="rr_gta_dae" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_dae" foreignKey="fk_item_dae_dae" implied="false" onDeleteCascade="false" table="tb_item_dae"/>
+            <child column="id_dae" foreignKey="rr_lote_pagamento_dae" implied="false" onDeleteCascade="false" table="tb_lote_pagamento"/>
+            <child column="id_dae" foreignKey="rr_pagamento_dae_dae" implied="false" onDeleteCascade="false" table="tb_pagamento_dae"/>
+            <child column="id_dae" foreignKey="rr_ptv_uad_dae" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_dae" foreignKey="rr_rec_taxas_dae" implied="false" onDeleteCascade="false" table="tb_recolhimento_taxas"/>
+            <child column="id_dae" foreignKey="fk_id_dae_solicitacao_marca_comercial" implied="false" onDeleteCascade="false" table="tb_solicitacao_marca_comercial"/>
+            <child column="id_dae" foreignKey="rr_venda_form_gta_dae" implied="false" onDeleteCascade="false" table="tb_venda_formulario_gta"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_contribuinte" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_contribuinte" foreignKey="rr_dae_contribuinte" implied="false" onDeleteCascade="false" table="tb_contribuinte"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="nr_dae" nullable="true" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_codigo_barra" nullable="true" remarks="" size="44" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_linha_digitavel" nullable="true" remarks="" size="55" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_cadastro" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_historico" nullable="true" remarks="" size="600" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="st_dae" nullable="false" remarks="A  Ativo, C - Cancelado" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="st_pagamento" nullable="false" remarks="A  Aberto, P  Pago" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="tp_referencia" nullable="false" remarks="Palavra reservada que indica o tipo de Referência a ser utilizada As opções são:  A- anoReferencia, M - mesAnoReferencia, P - periodoReferencia" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="tp_origem_dae" nullable="false" remarks="S = Sidagro, P = PRODEMGE, C = Contingncia" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="11" name="dt_validade" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="12" name="vl_identificador" nullable="true" remarks="Informação PRODEMG: - O identificador dos parâmetros para captura do DAE gerado em formato CSV. Servirá para identificar o arquivo gerado com DAE" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="13" name="id_uad" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_uad" foreignKey="rr_dae_uad" implied="false" onDeleteCascade="false" table="tb_uad"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="14" name="id_uad_emissor" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_uad" foreignKey="rr_dae_uad_emissor" implied="false" onDeleteCascade="false" table="tb_uad"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="15" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_dae_usuario_cad" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="16" name="dt_periodo_inicio" nullable="true" remarks="Data inicial do período para referência do DAE. Será preenchido quando o tipo da referência do DAE for periodoReferencia." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="17" name="dt_periodo_fim" nullable="true" remarks="Data final do período para referência do DAE. Será preenchido quando o tipo da referência do DAE for periodoReferencia." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="18" name="nr_ano_referencia_ano" nullable="true" remarks="O ano de referência do DAE. Será preenchido quando o tipo da referência do DAE for anoReferencia." size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="19" name="nr_mes_referencia_mes_ano" nullable="true" remarks="O mês de referência do DAE. Será preenchido quando o tipo da referência do DAE for mesAnoReferencia." size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="20" name="nr_ano_referencia_mes_ano" nullable="true" remarks="O ano de referência do DAE. Será preenchido quando o tipo da referência do DAE for mesAnoReferencia." size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="21" name="dt_credito" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="22" name="id_municipio_emissor" nullable="true" remarks="Município que está emitindo o DAE" size="10" type="int4">
+            <parent column="id_municipio" foreignKey="rr_dae_municipio" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="23" name="dt_atualizacao" nullable="true" remarks="" size="22" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="24" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_dae_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="25" name="ds_justificativa" nullable="true" remarks="justificativa do usuário para reutilização do dae em um documento." size="300" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="26" name="id_valor_dae" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_valor_dae" foreignKey="rr_dae_valor_dae" implied="false" onDeleteCascade="false" table="tb_valor_dae"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="27" name="dt_envio_faemg" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="28" name="ds_justificativa_dae_divergente" nullable="true" remarks="" size="3" type="bpchar"/>
+         <primaryKey column="id_dae" sequenceNumberInPK="1"/>
+         <index name="pk_dae" unique="true">
+            <column ascending="true" name="id_dae"/>
+         </index>
+         <index name="idx_tb_dae_id_contribuinte" unique="false">
+            <column ascending="true" name="id_contribuinte"/>
+         </index>
+         <index name="idx_tb_dae_id_municipio_emissor" unique="false">
+            <column ascending="true" name="id_municipio_emissor"/>
+         </index>
+         <index name="idx_tb_dae_id_uad" unique="false">
+            <column ascending="true" name="id_uad"/>
+         </index>
+         <index name="idx_tb_dae_id_uad_emissor" unique="false">
+            <column ascending="true" name="id_uad_emissor"/>
+         </index>
+         <index name="idx_tb_dae_id_usuario_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+         <index name="idx_tb_dae_id_usuario_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_tb_dae_id_valor_dae" unique="false">
+            <column ascending="true" name="id_valor_dae"/>
+         </index>
+         <index name="idx_tb_dae_nr_codigo_barra" unique="false">
+            <column ascending="true" name="nr_codigo_barra"/>
+         </index>
+         <index name="idx_tb_dae_nr_dae" unique="false">
+            <column ascending="true" name="nr_dae"/>
+         </index>
+         <index name="idx_tb_dae_nr_linha_digitavel" unique="false">
+            <column ascending="true" name="nr_linha_digitavel"/>
+         </index>
+         <index name="idx_tb_dae_st_dae" unique="false">
+            <column ascending="true" name="st_dae"/>
+         </index>
+         <index name="idx_tb_dae_st_pagamento" unique="false">
+            <column ascending="true" name="st_pagamento"/>
+         </index>
+      </table>
+      <table name="tb_data_vencimento_ano_mes" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_data_vencimento_ano_mes'::regclass)" digits="0" id="0" name="id_data_vencimento_ano_mes" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_ano_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_mes_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_recolhimento_taxas" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_declaracao_captacao_leite" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_dt_venc_ano_mes_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="6" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_usuario_atualizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_dt_venc_ano_mes_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="8" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="9" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="10" name="dt_declaracao_mep" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_data_vencimento_ano_mes" sequenceNumberInPK="1"/>
+         <index name="pk_data_vencimento_ano_mes" unique="true">
+            <column ascending="true" name="id_data_vencimento_ano_mes"/>
+         </index>
+         <index name="idx_dt_venc_ano_mes_id_usr_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_dt_venc_ano_mes_id_usr_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="tb_data_vencimento_ano_mes_nr_ano_referencia_nr_mes_referen_key" unique="true">
+            <column ascending="true" name="nr_ano_referencia"/>
+            <column ascending="true" name="nr_mes_referencia"/>
+         </index>
+      </table>
+      <table name="tb_declaracao_captacao_leite" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_declaracao_captacao_leite'::regclass)" digits="0" id="0" name="id_declaracao_captacao_leite" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_estabelecimento" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_estabelecimento" foreignKey="fk_dec_cap_leite_estabelecimento" implied="false" onDeleteCascade="false" table="tb_estabelecimento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_boleto" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_boleto" foreignKey="fk_dec_cap_leite_boleto" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_dae" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_dae" foreignKey="fk_dec_cap_leite_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'EST'::bpchar" digits="0" id="4" name="tp_opcao_recolhimento" nullable="true" remarks="EST - Estado, PUB - Fundo Público, PRI - Fundo Privado" size="3" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="st_declaracao_captacao_leite" nullable="false" remarks="N - Novo, B - Pagamento boleto, D - Pagamento DAE, P - Pago, C - Cancelado" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_ano_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_mes_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="8" name="in_existe_captacao_leite" nullable="false" remarks="" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="qt_captacao_leite" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="2" id="10" name="vl_declaracao_captacao_leite" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="6" id="11" name="dt_vencimento" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_dec_cap_leite_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="13" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="14" name="id_usuario_atualizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_dec_cap_leite_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="15" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="16" name="nr_dae_anterior" nullable="true" remarks="gravar o numero do DAE anterior cancelado." size="15" type="varchar"/>
+         <primaryKey column="id_declaracao_captacao_leite" sequenceNumberInPK="1"/>
+         <index name="pk_rec_cap_leite" unique="true">
+            <column ascending="true" name="id_declaracao_captacao_leite"/>
+         </index>
+         <index name="idx_dec_cap_leite_id_boleto" unique="false">
+            <column ascending="true" name="id_boleto"/>
+         </index>
+         <index name="idx_dec_cap_leite_id_dae" unique="false">
+            <column ascending="true" name="id_dae"/>
+         </index>
+         <index name="idx_dec_cap_leite_id_estabelecimento" unique="false">
+            <column ascending="true" name="id_estabelecimento"/>
+         </index>
+         <index name="idx_dec_cap_leite_id_usr_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_dec_cap_leite_id_usr_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="tb_declaracao_captacao_leite_id_estabelecimento_nr_ano_refe_key" unique="true">
+            <column ascending="true" name="id_estabelecimento"/>
+            <column ascending="true" name="nr_ano_referencia"/>
+            <column ascending="true" name="nr_mes_referencia"/>
+         </index>
+      </table>
+      <table name="tb_declaracao_mep" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_declaracao_mep'::regclass)" digits="0" id="0" name="id_declaracao_mep" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_declaracao_mep" foreignKey="fk_declaracao_mep" implied="false" onDeleteCascade="false" table="tb_declaracao_mep_produto"/>
+            <child column="id_declaracao_mep" foreignKey="fk_id_declaracao_mep" implied="false" onDeleteCascade="false" table="tb_declaracao_mep_retificacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_estabelecimento" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_estabelecimento" foreignKey="fk_id_estabelecimento" implied="false" onDeleteCascade="false" table="tb_estabelecimento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="nr_ano_referencia" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_mes_referencia" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="2" id="4" name="vl_declaracao_mep" nullable="true" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="5" name="in_existe_producao" nullable="true" remarks="" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="id_dae" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_dae" foreignKey="fk_id_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="7" name="dt_vencimento" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_arquivo_bin" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_arquivo_bin" foreignKey="fk_id_arquivo_bin" implied="false" onDeleteCascade="false" table="tb_arquivo_bin"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="9" name="id_usuario_cadastro" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="10" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_usuario_alteracao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="11" name="dt_cadastro" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="12" name="dt_atualizacao" nullable="true" remarks="" size="35" type="timestamptz"/>
+         <column autoUpdated="false" digits="0" id="13" name="ds_observacao" nullable="true" remarks="" size="250" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="14" name="st_declaracao_mep" nullable="true" remarks="" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_envio_email_inadimplente" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="2" id="16" name="vl_declaracao_mep_ufemg" nullable="true" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="6" id="17" name="dt_bloqueio_dae" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="18" name="id_dae_anterior" nullable="true" remarks="gravar o numero do DAE anterior cancelado." size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="19" name="nr_dae_anterior" nullable="true" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="20" name="id_lote_dep" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_lote_dep" foreignKey="fk_dep_lote_dep" implied="false" onDeleteCascade="false" table="tb_lote_dep"/>
+         </column>
+         <primaryKey column="id_declaracao_mep" sequenceNumberInPK="1"/>
+         <index name="pk_id_declaracao_mep" unique="true">
+            <column ascending="true" name="id_declaracao_mep"/>
+         </index>
+      </table>
+      <table name="tb_declaracao_mep_produto" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_declaracao_mep_produto'::regclass)" digits="0" id="0" name="id_declaracao_mep_produto" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="2" id="1" name="qt_producao" nullable="true" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_declaracao_mep" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_declaracao_mep" foreignKey="fk_declaracao_mep" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_produto" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="2" id="4" name="vl_calculado" nullable="true" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="5" name="unidade_medida" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="2" id="6" name="vl_indice_por_item" nullable="true" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_tipo_produto" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_tipo_produto" foreignKey="fk_tb_tipo_produto" implied="false" onDeleteCascade="false" table="tb_tipo_produto"/>
+         </column>
+         <primaryKey column="id_declaracao_mep_produto" sequenceNumberInPK="1"/>
+         <index name="pk_id_declaracao_mep_produto" unique="true">
+            <column ascending="true" name="id_declaracao_mep_produto"/>
+         </index>
+      </table>
+      <table name="tb_declaracao_mep_retificacao" remarks="Tabela para registrar a solicitação para retificação do DEP." schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_declaracao_mep_retificacao'::regclass)" digits="0" id="0" name="id_retificacao" nullable="false" remarks="identificação da solicitação da retificação" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_declaracao_mep" nullable="false" remarks="identificação do DEP" size="10" type="int4">
+            <parent column="id_declaracao_mep" foreignKey="fk_id_declaracao_mep" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_usuario_cadastro" nullable="false" remarks="identificação do usuario que cadastro o pedido da retificação" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="3" name="dt_cadastro" nullable="false" remarks="data do pedido para retificação do DEP" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_justificativa" nullable="false" remarks="texto do pedido para retificação" size="250" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_usuario_atualizacao" nullable="true" remarks="Usuario responsavel pela analise da solicitacao de retificacao" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_usuario_aprovacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="6" name="dt_atualizacao" nullable="true" remarks="Data em que a retificacao foi aprovada ou reprovada" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_justificativa_analise" nullable="true" remarks="registra a(s) justificativa da analise para Aprovação ou Reprovação." size="255" type="varchar"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="8" name="st_retificacao" nullable="true" remarks="1:Em analise 2:Aprovado 3:Reprovado 4:Concluido" size="10" type="int4"/>
+         <primaryKey column="id_retificacao" sequenceNumberInPK="1"/>
+         <index name="pk_id_retificacao_dep" unique="true">
+            <column ascending="true" name="id_retificacao"/>
+         </index>
+      </table>
+      <table name="tb_fundo_arrecadacao" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_fundo_arrecadacao'::regclass)" digits="0" id="0" name="id_fundo_arrecadacao" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_fundo_arrecadacao" foreignKey="fk_convenio_id_fundo_arrecadacao" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="tp_fundo_arrecadacao" nullable="false" remarks="Tipo de Fundo de Arrecadação. PUB - Público, PRI - Privado" size="3" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="2" name="dt_validade_fundo" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_pessoa_juridica" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_pessoa_juridica" foreignKey="fk_fundo_id_pessoa_juridica" implied="false" onDeleteCascade="false" table="tb_pessoa_juridica"/>
+         </column>
+         <primaryKey column="id_fundo_arrecadacao" sequenceNumberInPK="1"/>
+         <index name="pk_fundo_arrecadacao" unique="true">
+            <column ascending="true" name="id_fundo_arrecadacao"/>
+         </index>
+         <index name="idx_fundo_arrecad_id_pes_juridica" unique="false">
+            <column ascending="true" name="id_pessoa_juridica"/>
+         </index>
+      </table>
+      <table name="tb_indice" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_indice'::regclass)" digits="0" id="0" name="id_indice" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_indice" foreignKey="rr_indice_valor_indice" implied="false" onDeleteCascade="false" table="tb_indice_valor"/>
+            <child column="id_indice" foreignKey="rr_item_receita_indice" implied="false" onDeleteCascade="false" table="tb_item_receita"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_indice" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="2" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_indice_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_indice" sequenceNumberInPK="1"/>
+         <index name="pk_indice" unique="true">
+            <column ascending="true" name="id_indice"/>
+         </index>
+         <index name="idx_tb_indice" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+      </table>
+      <table name="tb_indice_valor" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_indice_valor'::regclass)" digits="0" id="0" name="id_indice_valor" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_ano" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_mes" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="4" id="3" name="vl_indice" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_indice" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_indice" foreignKey="rr_indice_valor_indice" implied="false" onDeleteCascade="false" table="tb_indice"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="5" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_indice_valor_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_indice_valor" sequenceNumberInPK="1"/>
+         <index name="pk_indice_valor" unique="true">
+            <column ascending="true" name="id_indice_valor"/>
+         </index>
+         <index name="idx_tb_indice_valor" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+         <index name="idx_tb_indice_valor_id_indice" unique="false">
+            <column ascending="true" name="id_indice"/>
+         </index>
+      </table>
+      <table name="tb_item_dae" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_item_dae'::regclass)" digits="0" id="0" name="id_item_dae" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_dae" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_dae" foreignKey="fk_item_dae_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_valor_dae" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_valor_dae" foreignKey="fk_item_dae_valor_dae" implied="false" onDeleteCascade="false" table="tb_valor_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="ds_item_dae" nullable="false" remarks="" size="600" type="varchar"/>
+         <primaryKey column="id_item_dae" sequenceNumberInPK="1"/>
+         <index name="pk_item_dae" unique="true">
+            <column ascending="true" name="id_item_dae"/>
+         </index>
+         <index name="idx_item_dae_id_dae" unique="false">
+            <column ascending="true" name="id_dae"/>
+         </index>
+         <index name="idx_item_dae_id_valor_dae" unique="false">
+            <column ascending="true" name="id_valor_dae"/>
+         </index>
+      </table>
+      <table name="tb_item_lote_dep" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_item_lote_dep'::regclass)" digits="0" id="0" name="id_item_lote_dep" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_lote_dep" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_lote_dep" foreignKey="fk_lote_dep" implied="false" onDeleteCascade="false" table="tb_lote_dep"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_estabelecimento" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_estabelecimento" foreignKey="fk_item_lote_dep_estabelecimento" implied="false" onDeleteCascade="false" table="tb_estabelecimento"/>
+         </column>
+         <column autoUpdated="false" digits="2" id="3" name="vl_total_ufemg" nullable="false" remarks="" size="12" type="numeric"/>
+         <primaryKey column="id_item_lote_dep" sequenceNumberInPK="1"/>
+         <index name="pk_item_lote_dep" unique="true">
+            <column ascending="true" name="id_item_lote_dep"/>
+         </index>
+      </table>
+      <table name="tb_item_receita" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_item_receita'::regclass)" digits="0" id="0" name="id_item_receita" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_item_receita" foreignKey="rr_atividade_item_receita" implied="false" onDeleteCascade="false" table="tb_atividade_evento"/>
+            <child column="id_item_receita" foreignKey="fk_quant_item_rec_taxa_emissao_gta" implied="false" onDeleteCascade="false" table="tb_taxa_emissao_gta"/>
+            <child column="id_item_receita" foreignKey="fk_quant_item_rec_taxa_quantidade" implied="false" onDeleteCascade="false" table="tb_taxa_quantidade"/>
+            <child column="id_item_receita" foreignKey="rr_fin_proc_esp_item_rec" implied="false" onDeleteCascade="false" table="tb_tipo_finalidade_proc_esp"/>
+            <child column="id_item_receita_integradora" foreignKey="rr_fin_proc_esp_item_rec_integ" implied="false" onDeleteCascade="false" table="tb_tipo_finalidade_proc_esp"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_item_receita" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="2" id="2" name="qt_indice" nullable="false" remarks="" size="10" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_receita" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_receita" foreignKey="rr_item_receita_receita" implied="false" onDeleteCascade="false" table="tb_receita"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_indice" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_indice" foreignKey="rr_item_receita_indice" implied="false" onDeleteCascade="false" table="tb_indice"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="5" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="id_unidade_medida" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_unidade_medida" foreignKey="rr_item_receita_medida" implied="false" onDeleteCascade="false" table="tb_unidade_medida"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="7" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_item_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="9" name="in_contribuicao_fundo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="10" name="in_pagamento_imediato" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="0.00" digits="2" id="11" name="qt_indice_fundo_arrecadacao" nullable="false" remarks="" size="10" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_convenio_fundo_publico" nullable="true" remarks="Identificador do Convênio do Fundo de Arrecadação Público" size="10" type="int4">
+            <parent column="id_convenio_fundo" foreignKey="pk_item_receita_id_convenio_publico" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="13" name="id_convenio_fundo_privado" nullable="true" remarks="Identificador do Convênio do Fundo de Arrecadação Privado" size="10" type="int4">
+            <parent column="id_convenio_fundo" foreignKey="pk_item_receita_id_convenio_privado" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+         </column>
+         <primaryKey column="id_item_receita" sequenceNumberInPK="1"/>
+         <index name="pk_item_receita" unique="true">
+            <column ascending="true" name="id_item_receita"/>
+         </index>
+         <index name="idx_item_receita_id_convenio_privado" unique="false">
+            <column ascending="true" name="id_convenio_fundo_privado"/>
+         </index>
+         <index name="idx_item_receita_id_convenio_publico" unique="false">
+            <column ascending="true" name="id_convenio_fundo_publico"/>
+         </index>
+         <index name="idx_tb_item_receita" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+         <index name="idx_tb_item_receita_id_indice" unique="false">
+            <column ascending="true" name="id_indice"/>
+         </index>
+         <index name="idx_tb_item_receita_id_receita" unique="false">
+            <column ascending="true" name="id_receita"/>
+         </index>
+         <index name="idx_tb_item_receita_id_unidade_medida" unique="false">
+            <column ascending="true" name="id_unidade_medida"/>
+         </index>
+      </table>
+      <table name="tb_lote_dep" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_lote_dep'::regclass)" digits="0" id="0" name="id_lote_dep" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_lote_dep" foreignKey="fk_dep_lote_dep" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+            <child column="id_lote_dep" foreignKey="fk_lote_dep" implied="false" onDeleteCascade="false" table="tb_item_lote_dep"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_lote_dep" nullable="false" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="qt_ufemgs" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_sei" nullable="true" remarks="" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_envio_sef" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="st_lote_dep" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_lote_dep_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="8" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="9" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_lote_de_usuario_alteracao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="10" name="id_estabelecimento" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_estabelecimento" foreignKey="fk_lote_dep_estabelecimento" implied="false" onDeleteCascade="false" table="tb_estabelecimento"/>
+         </column>
+         <column autoUpdated="false" digits="2" id="11" name="vl_total_ufemg" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="12" name="ds_justificativa_cancelamento" nullable="true" remarks="" size="255" type="varchar"/>
+         <primaryKey column="id_lote_dep" sequenceNumberInPK="1"/>
+         <index name="pk_lote_dep" unique="true">
+            <column ascending="true" name="id_lote_dep"/>
+         </index>
+         <index name="uc_lote_dep_01" unique="true">
+            <column ascending="true" name="nr_lote_dep"/>
+         </index>
+      </table>
+      <table name="tb_pagamento_dae" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_pagamento_dae'::regclass)" digits="0" id="0" name="id_pagamento_dae" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_dae" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_dae" foreignKey="rr_pagamento_dae_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="2" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_pagamento_usuario" nullable="true" remarks="Data do pagamento do DAE informada pelo usuário (manual)" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_pagamento_orgao" nullable="true" remarks="Data do pagamento do DAE informada pelo Orgo (SEFAZ) (automtica)" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_ressarcimento" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="6" name="in_ressarcimento" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_agencia" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nr_autenticacao" nullable="true" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="nr_banco" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="nr_forma_pagamento" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" defaultValue="0.00" digits="2" id="11" name="vl_recebido" nullable="true" remarks="" size="15" type="numeric"/>
+         <primaryKey column="id_pagamento_dae" sequenceNumberInPK="1"/>
+         <index name="pk_pagamento_dae" unique="true">
+            <column ascending="true" name="id_pagamento_dae"/>
+         </index>
+         <index name="idx_tb_pagamento_dae_dt_pagamento_orgao" unique="false">
+            <column ascending="true" name="dt_pagamento_orgao"/>
+         </index>
+         <index name="idx_tb_pagamento_dae_dt_pagamento_usuario" unique="false">
+            <column ascending="true" name="dt_pagamento_usuario"/>
+         </index>
+         <index name="idx_tb_pagamento_dae_id_dae" unique="false">
+            <column ascending="true" name="id_dae"/>
+         </index>
+      </table>
+      <table name="tb_receita" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_receita'::regclass)" digits="0" id="0" name="id_receita" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_receita" foreignKey="rr_item_receita_receita" implied="false" onDeleteCascade="false" table="tb_item_receita"/>
+            <child column="id_receita" foreignKey="fk_valor_dae_receita" implied="false" onDeleteCascade="false" table="tb_valor_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_receita" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_classificacao_receita" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_classificacao_receita" foreignKey="rr_receita_classificacao" implied="false" onDeleteCascade="false" table="tb_classificacao_receita"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_receita" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="6" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_tb_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="7" name="in_receita_dae_avulso" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="8" name="dt_envio_contingencia" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_receita" sequenceNumberInPK="1"/>
+         <index name="pk_receita" unique="true">
+            <column ascending="true" name="id_receita"/>
+         </index>
+         <index name="idx_tb_receita_id_classificacao_receita" unique="false">
+            <column ascending="true" name="id_classificacao_receita"/>
+         </index>
+         <index name="idx_tb_receita_id_usuario_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+      </table>
+      <table name="tb_recolhimento_taxas" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_recolhimento_taxas'::regclass)" digits="0" id="0" name="id_recolhimento_taxas" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_recolhimento_taxas" foreignKey="fk_boleto_id_recolhimento_taxas" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_pessoa_contribuinte" nullable="false" remarks="Identificador do responsavel pelo pagamento do boleto." size="10" type="int4">
+            <parent column="id_pessoa" foreignKey="rr_rec_taxas_contribuinte" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_dae" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_dae" foreignKey="rr_rec_taxas_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="st_recolhimento_taxas" nullable="false" remarks="N - Novo, B - Pagamento boleto, D - Pagamento DAE, P - Pago, C - Cancelado" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_ano_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_mes_referencia" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="2" id="6" name="vl_recolhimento_taxas" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_vencimento" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_rec_taxas_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="9" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="10" name="id_usuario_atualizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_rec_taxas_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="11" name="dt_atualizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_recolhimento_taxas" sequenceNumberInPK="1"/>
+         <index name="pk_rec_taxas" unique="true">
+            <column ascending="true" name="id_recolhimento_taxas"/>
+         </index>
+         <index name="idx_rec_taxas_id_dae" unique="false">
+            <column ascending="true" name="id_dae"/>
+         </index>
+         <index name="idx_rec_taxas_id_pes_contribuinte" unique="false">
+            <column ascending="true" name="id_pessoa_contribuinte"/>
+         </index>
+         <index name="idx_rec_taxas_id_usr_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="idx_rec_taxas_id_usr_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+         <index name="tb_recolhimento_taxas_id_pessoa_contribuinte_nr_ano_referen_key" unique="true">
+            <column ascending="true" name="id_pessoa_contribuinte"/>
+            <column ascending="true" name="nr_ano_referencia"/>
+            <column ascending="true" name="nr_mes_referencia"/>
+         </index>
+      </table>
+      <table name="tb_valor_dae" remarks="" schema="arrecadacao" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_valor_dae'::regclass)" digits="0" id="0" name="id_valor_dae" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_valor_dae" foreignKey="rr_dae_valor_dae" implied="false" onDeleteCascade="false" table="tb_dae"/>
+            <child column="id_valor_dae" foreignKey="fk_item_dae_valor_dae" implied="false" onDeleteCascade="false" table="tb_item_dae"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_receita" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_receita" foreignKey="fk_valor_dae_receita" implied="false" onDeleteCascade="false" table="tb_receita"/>
+         </column>
+         <column autoUpdated="false" digits="2" id="2" name="vl_receita" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="3" name="vl_desconto" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="4" name="vl_multa" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" defaultValue="0" digits="2" id="5" name="vl_juros" nullable="false" remarks="" size="12" type="numeric"/>
+         <column autoUpdated="false" digits="2" id="6" name="vl_total" nullable="false" remarks="" size="12" type="numeric"/>
+         <primaryKey column="id_valor_dae" sequenceNumberInPK="1"/>
+         <index name="pk_valor_dae" unique="true">
+            <column ascending="true" name="id_valor_dae"/>
+         </index>
+         <index name="idx_tb_valor_dae_id_receita" unique="false">
+            <column ascending="true" name="id_receita"/>
+         </index>
+      </table>
+   </tables>
+</database>

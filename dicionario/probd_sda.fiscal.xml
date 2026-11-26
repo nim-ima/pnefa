@@ -1,0 +1,1189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database name="probd_sda" schema="fiscal" type="PostgreSQL - 9.5.3">
+   <tables>
+      <table name="tb_abastecimento_veiculo" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_abastecimento_veiculo'::regclass)" digits="0" id="0" name="id_abastecimento_veiculo" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_abastecimento_veiculo" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_coordenada_geografica" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_abastecimento_veiculo" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="tp_combustivel" nullable="false" remarks="GAS: Gasolina,  ETL: Etanol, GAE: Gasolina e Etanol, DIE: Diesel, GNV: Gás natural, NIF: Não Informada." size="3" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_hodometro" nullable="false" remarks="Hodometro na hora do abastecimento" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="3" id="5" name="qt_litros" nullable="false" remarks="Quantidade de litros que foi abastecido" size="6" type="numeric"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_abastecimento" nullable="false" remarks="Data e hora de abastecimento" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_nota_fiscal" nullable="true" remarks="" size="64" type="varchar"/>
+         <column autoUpdated="false" digits="3" id="8" name="vl_nota_fiscal" nullable="true" remarks="" size="6" type="numeric"/>
+         <column autoUpdated="false" digits="0" id="9" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_usuario_cadastro" nullable="false" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="11" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="12" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="13" name="cd_abastecimento_hash" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_abastecimento_veiculo" sequenceNumberInPK="1"/>
+         <index name="pk_abastecimento_veiculo" unique="true">
+            <column ascending="true" name="id_abastecimento_veiculo"/>
+         </index>
+         <index name="idx_tb_abast_veic_id_coordenada_geografica" unique="false">
+            <column ascending="true" name="id_coordenada_geografica"/>
+         </index>
+         <index name="idx_tb_abast_veic_id_ordem_servico" unique="false">
+            <column ascending="true" name="id_ordem_servico"/>
+         </index>
+      </table>
+      <table name="tb_acao_executora" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_acao_executora'::regclass)" digits="0" id="0" name="id_acao_executora" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_acao_executora" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_acao_executora" nullable="false" remarks="" size="2147483647" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="6" name="cd_usuario_alteracao" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nm_usuario_alteracao" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="8" name="dt_alteracao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="9" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_acao_executora" sequenceNumberInPK="1"/>
+         <index name="pk_acao_executora" unique="true">
+            <column ascending="true" name="id_acao_executora"/>
+         </index>
+      </table>
+      <table name="tb_arquivo_bin" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_arquivo_bin'::regclass)" digits="0" id="0" name="id_arquivo_bin" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_arquivo_bin" foreignKey="tb_assinatura_documento_arquivo_bin" implied="false" onDeleteCascade="false" table="tb_assinatura_documento"/>
+            <child column="id_arquivo_bin" foreignKey="tb_arquivo_bin_tb_ocorrencia_arquivo" implied="false" onDeleteCascade="false" table="tb_ocorrencia_arquivo"/>
+            <child column="id_arquivo_bin" foreignKey="tb_arquivo_bin_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao_arquivo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_arquivo" nullable="false" remarks="Nome do arquivo binário" size="300" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_tamanho" nullable="false" remarks="Tamanho do arquivo binário" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="ob_arquivo" nullable="false" remarks="Arquivo binário" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_extensao" nullable="false" remarks="Descrição da extensão do arquivo binário" size="15" type="varchar"/>
+         <primaryKey column="id_arquivo_bin" sequenceNumberInPK="1"/>
+         <index name="pk_arquivo_bin" unique="true">
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+      </table>
+      <table name="tb_arquivo_bin_infox" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_arquivo_bin" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_arquivo" nullable="true" remarks="" size="300" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_tamanho" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="ob_arquivo" nullable="true" remarks="" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_extensao" nullable="true" remarks="" size="15" type="varchar"/>
+      </table>
+      <table name="tb_assinatura" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_assinatura'::regclass)" digits="0" id="0" name="id_assinatura" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_assinatura" foreignKey="tb_assinatura_documento_assinatura" implied="false" onDeleteCascade="false" table="tb_assinatura_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_cpf_usuario" nullable="false" remarks="" size="11" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_usuario" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_matricula_usuario" nullable="true" remarks="" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_assinatura" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_papel_assinatura" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_entidade" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_entidade" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_assinatura" sequenceNumberInPK="1"/>
+         <index name="tb_assinatura_pkey" unique="true">
+            <column ascending="true" name="id_assinatura"/>
+         </index>
+         <index name="idx_assinatura_ds_entidade" unique="false">
+            <column ascending="true" name="ds_entidade"/>
+         </index>
+         <index name="idx_assinatura_id_entidade" unique="false">
+            <column ascending="true" name="id_entidade"/>
+         </index>
+      </table>
+      <table name="tb_assinatura_documento" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_assinatura_documento'::regclass)" digits="0" id="0" name="id_assinatura_documento" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_assinatura" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_assinatura" foreignKey="tb_assinatura_documento_assinatura" implied="false" onDeleteCascade="false" table="tb_assinatura"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_assinatura" nullable="false" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_arquivo_bin" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_arquivo_bin" foreignKey="tb_assinatura_documento_arquivo_bin" implied="false" onDeleteCascade="false" table="tb_arquivo_bin"/>
+         </column>
+         <primaryKey column="id_assinatura_documento" sequenceNumberInPK="1"/>
+         <index name="tb_assinatura_documento_pkey" unique="true">
+            <column ascending="true" name="id_assinatura_documento"/>
+         </index>
+         <index name="idx_tb_assinatura_doc_arquivo" unique="false">
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+         <index name="idx_tb_assinatura_doc_id_assinatura" unique="false">
+            <column ascending="true" name="id_assinatura"/>
+         </index>
+      </table>
+      <table name="tb_avaliacao_checklist" remarks="Tabela utilizada para armazenar os possiveis tipos de avaliação para cada item do checklist" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_avaliacao_checklist'::regclass)" digits="0" id="0" name="id_avaliacao_checklist" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_avaliacao_checklist" foreignKey="tb_avaliacao_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_item_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_item_checklist" foreignKey="tb_item_checklist_tb_avaliacao_checklist" implied="false" onDeleteCascade="false" table="tb_item_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="tp_avaliacao" nullable="false" remarks="CF = Conforme; NC = Não Conforme; NA = Não se Aplica;" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_evidencias" nullable="true" remarks="" size="500" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_frase_impressao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_melhoria" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="6" name="in_exibir_tabela_animais" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="7" name="in_tabela_animais_obrigatorio" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_avaliacao_checklist" sequenceNumberInPK="1"/>
+         <index name="tb_avaliacao_checklist_pkey" unique="true">
+            <column ascending="true" name="id_avaliacao_checklist"/>
+         </index>
+         <index name="idx_tb_aval_checklist_id_item_checklist" unique="false">
+            <column ascending="true" name="id_item_checklist"/>
+         </index>
+      </table>
+      <table name="tb_checklist" remarks="Tabela utilizada para armazenar os checklist utilizado nos tablets" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_checklist'::regclass)" digits="0" id="0" name="id_checklist" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_checklist_pai" foreignKey="tb_checklist_tb_checklist" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+            <child column="id_checklist" foreignKey="tb_checklist_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_checklist_finalidade_planejamento"/>
+            <child column="id_checklist" foreignKey="rr_tb_checklist_permissao_id_checklist" implied="false" onDeleteCascade="false" table="tb_checklist_permissao"/>
+            <child column="id_checklist" foreignKey="tb_checklist_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+            <child column="id_checklist" foreignKey="tb_checklist_tb_topico_checklist" implied="false" onDeleteCascade="false" table="tb_topico_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_checklist_pai" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_checklist" foreignKey="tb_checklist_tb_checklist" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="cd_processo" nullable="true" remarks="" size="6" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="cd_checklist" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_checklist" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'''S''::bpchar'::bpchar" digits="0" id="5" name="in_obrigatorio" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'''P''::bpchar'::bpchar" digits="0" id="6" name="in_status" nullable="true" remarks="Indica se o checklist esta totalmente preenchido P (Pendente), F (Finalizado)" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_orientacao_complementar" nullable="true" remarks="" size="500" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'''S''::bpchar'::bpchar" digits="0" id="8" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="nr_versao" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="10" name="cd_usuario_cadastro" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="nm_usuario_cadastro" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="12" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="13" name="cd_usuario_alteracao" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="14" name="nm_usuario_alteracao" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_alteracao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_checklist" sequenceNumberInPK="1"/>
+         <index name="tb_checklist_pkey" unique="true">
+            <column ascending="true" name="id_checklist"/>
+         </index>
+         <index name="idx_tb_checklist_cd_checklist" unique="false">
+            <column ascending="true" name="cd_checklist"/>
+         </index>
+         <index name="idx_tb_checklist_cd_processo" unique="false">
+            <column ascending="true" name="cd_processo"/>
+         </index>
+         <index name="idx_tb_checklist_id_checklist_pai" unique="false">
+            <column ascending="true" name="id_checklist_pai"/>
+         </index>
+      </table>
+      <table name="tb_checklist_finalidade_planejamento" remarks="Tabela associativa entre os Checklists e as atividades de fiscalização oriundas no banco de dados INOVA" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_checklist_finalidade_planejamento'::regclass)" digits="0" id="0" name="id_checklist_finalidade_planejamento" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_checklist_finalidade_planejamento" foreignKey="tb_checklist_atividade_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_checklist" foreignKey="tb_checklist_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_finalidade_planejamento" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_finalidade_planejamento" foreignKey="tb_finalidade_planejamento_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_finalidade_planejamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_planejamento_fiscalizacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_planejamento_fiscalizacao" foreignKey="tb_planejamento_fiscalizacao_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_planejamento_fiscalizacao"/>
+         </column>
+         <primaryKey column="id_checklist_finalidade_planejamento" sequenceNumberInPK="1"/>
+         <index name="pk_checklist_atividade" unique="true">
+            <column ascending="true" name="id_checklist_finalidade_planejamento"/>
+         </index>
+         <index name="idx_tb_checklist_atividade_id_finalidade_planejamento" unique="false">
+            <column ascending="true" name="id_finalidade_planejamento"/>
+         </index>
+         <index name="idx_tb_checklist_id_checklist" unique="false">
+            <column ascending="true" name="id_checklist"/>
+         </index>
+         <index name="idx_tb_checklist_id_planejamento_fiscalizacao" unique="false">
+            <column ascending="true" name="id_planejamento_fiscalizacao"/>
+         </index>
+         <index name="uc_check_fin_plan" unique="true">
+            <column ascending="true" name="id_checklist"/>
+            <column ascending="true" name="id_finalidade_planejamento"/>
+            <column ascending="true" name="id_planejamento_fiscalizacao"/>
+         </index>
+      </table>
+      <table name="tb_checklist_finalidade_planejamento_hist" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_checklist_finalidade_planejamento_hist'::regclass)" digits="0" id="0" name="id_checklist_finalidade_planejamento_hist" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_checklist_finalidade_planejamento" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_checklist" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_finalidade_planejamento" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_planejamento_fiscalizacao" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_checklist_finalidade_planejamento_hist" sequenceNumberInPK="1"/>
+         <index name="pk_checklist_finalidade_planejamento_hist" unique="true">
+            <column ascending="true" name="id_checklist_finalidade_planejamento_hist"/>
+         </index>
+      </table>
+      <table name="tb_checklist_permissao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_checklist" foreignKey="rr_tb_checklist_permissao_id_checklist" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_papel" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_checklist" sequenceNumberInPK="1"/>
+         <primaryKey column="cd_papel" sequenceNumberInPK="2"/>
+         <index name="pk_checklist_permissao" unique="true">
+            <column ascending="true" name="id_checklist"/>
+            <column ascending="true" name="cd_papel"/>
+         </index>
+      </table>
+      <table name="tb_coordenada_geografica" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_coordenada_geografica'::regclass)" digits="0" id="0" name="id_coordenada_geografica" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_abastecimento_veiculo" implied="false" onDeleteCascade="false" table="tb_abastecimento_veiculo"/>
+            <child column="id_coordenada_chegada" foreignKey="tb_coordenada_geografica_tb_destino_ordem_servico_chegada" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+            <child column="id_coordenada_saida" foreignKey="tb_coordenada_geografica_tb_destino_ordem_servico_saida" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+            <child column="id_coordenada_abertura" foreignKey="tb_coordenada_geografica_tb_ordem_servico_abertura" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+            <child column="id_coordenada_encerramento" foreignKey="tb_coordenada_geografica_tb_ordem_servico_encerramento" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="10" id="1" name="nr_latitude" nullable="false" remarks="" size="13" type="numeric"/>
+         <column autoUpdated="false" digits="10" id="2" name="nr_longitude" nullable="false" remarks="" size="13" type="numeric"/>
+         <primaryKey column="id_coordenada_geografica" sequenceNumberInPK="1"/>
+         <index name="pk_coordenada_geografica" unique="true">
+            <column ascending="true" name="id_coordenada_geografica"/>
+         </index>
+      </table>
+      <table name="tb_destino_ordem_servico" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_destino_ordem_servico'::regclass)" digits="0" id="0" name="id_destino_ordem_servico" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_destino_ordem_servico" foreignKey="tb_destino_ordem_servico_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_finalidade_destino"/>
+            <child column="id_destino_ordem_servico" foreignKey="tb_destino_ordem_servico_tb_ocorrencia" implied="false" onDeleteCascade="false" table="tb_ocorrencia"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_destino_ordem_servico" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_coordenada_chegada" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_destino_ordem_servico_chegada" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_coordenada_saida" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_destino_ordem_servico_saida" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="4" name="dt_chegada_destino" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_saida_destino" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="6" name="in_destino_previsto" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="7" name="in_destino_realizado" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_local" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_local" foreignKey="tb_local_tb_destino_ordem_servico" implied="false" onDeleteCascade="false" table="tb_local"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="9" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="10" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="11" name="nr_hodometro_final" nullable="true" remarks="" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="cd_destino_os_hash" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_destino_ordem_servico" sequenceNumberInPK="1"/>
+         <index name="pk_destino_ordem_servico" unique="true">
+            <column ascending="true" name="id_destino_ordem_servico"/>
+         </index>
+         <index name="idx_tb_dest_id_coordenada_chegada" unique="false">
+            <column ascending="true" name="id_coordenada_chegada"/>
+         </index>
+         <index name="idx_tb_dest_id_coordenada_saida" unique="false">
+            <column ascending="true" name="id_coordenada_saida"/>
+         </index>
+         <index name="idx_tb_dest_id_ordem_servico" unique="false">
+            <column ascending="true" name="id_ordem_servico"/>
+         </index>
+         <index name="idx_tb_dest_os_id_local" unique="false">
+            <column ascending="true" name="id_local"/>
+         </index>
+      </table>
+      <table name="tb_endereco" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_endereco'::regclass)" digits="0" id="0" name="id_endereco" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_endereco" foreignKey="tb_endereco_tb_local" implied="false" onDeleteCascade="false" table="tb_local"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_logradouro" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_endereco" nullable="true" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_bairro" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_cep" nullable="false" remarks="" size="9" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_complemento" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_municipio" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_estado" nullable="false" remarks="" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_informacao_adicional" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="9" name="cd_municipio_ibge" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_endereco" sequenceNumberInPK="1"/>
+         <index name="pk_endereco" unique="true">
+            <column ascending="true" name="id_endereco"/>
+         </index>
+      </table>
+      <table name="tb_estado" remarks="Tabela referente aos estados do Brasil" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_estado'::regclass)" digits="0" id="0" name="id_estado" nullable="false" remarks="Identificador do Estado" size="10" type="serial">
+            <child column="id_estado" foreignKey="tb_municipio_id_estado_fkey" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="sg_estado" nullable="false" remarks="Sigla do estado" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_estado" nullable="false" remarks="Descrição do estado" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="cd_estado_ibge" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="4" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="1" type="bpchar"/>
+         <primaryKey column="id_estado" sequenceNumberInPK="1"/>
+         <index name="tb_estado_pkey" unique="true">
+            <column ascending="true" name="id_estado"/>
+         </index>
+      </table>
+      <table name="tb_finalidade_destino" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_finalidade_destino'::regclass)" digits="0" id="0" name="id_finalidade_destino" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_planejamento_fiscalizacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_planejamento_fiscalizacao" foreignKey="tb_planejamento_fiscalizacao_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_planejamento_fiscalizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_finalidade_planejamento" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_finalidade_planejamento" foreignKey="tb_finalidade_planejamento_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_finalidade_planejamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_destino_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_destino_ordem_servico" foreignKey="tb_destino_ordem_servico_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_membro_equipe" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_membro_equipe" foreignKey="tb_membro_equipe_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_membro_equipe"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="5" name="in_fonte_pagadora" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="6" name="in_finalidade_realizada" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="7" name="in_finalidade_prevista" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="8" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="10" name="cd_finalidade_destino_hash" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_finalidade_destino" sequenceNumberInPK="1"/>
+         <index name="pk_finalidade_destino" unique="true">
+            <column ascending="true" name="id_finalidade_destino"/>
+         </index>
+         <index name="idx_tb_fin_dest_id_destino_ordem_servico" unique="false">
+            <column ascending="true" name="id_destino_ordem_servico"/>
+         </index>
+         <index name="idx_tb_fin_dest_id_finalidade_planejamento" unique="false">
+            <column ascending="true" name="id_finalidade_planejamento"/>
+         </index>
+         <index name="idx_tb_fin_dest_id_membro_equipe" unique="false">
+            <column ascending="true" name="id_membro_equipe"/>
+         </index>
+         <index name="idx_tb_fin_dest_id_planejamento_fiscalizacao" unique="false">
+            <column ascending="true" name="id_planejamento_fiscalizacao"/>
+         </index>
+      </table>
+      <table name="tb_finalidade_planejamento" remarks="Armazena as finalidades dos planejamentos estratégicos de fiscalizações a serem realizadas pelo orgão." schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_finalidade_planejamento'::regclass)" digits="0" id="0" name="id_finalidade_planejamento" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_finalidade_planejamento" foreignKey="tb_finalidade_planejamento_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_checklist_finalidade_planejamento"/>
+            <child column="id_finalidade_planejamento" foreignKey="tb_finalidade_planejamento_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_finalidade_destino"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_finalidade_planejamento" nullable="false" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="8" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="in_protocolo_obrigatorio" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="in_ocorrencia_obrigatorio" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="in_exibe_protocolo" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="in_exibe_ocorrencia" nullable="true" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_finalidade_planejamento" sequenceNumberInPK="1"/>
+         <index name="pk_finalidade_planejamento" unique="true">
+            <column ascending="true" name="id_finalidade_planejamento"/>
+         </index>
+      </table>
+      <table name="tb_funcao_membro_equipe" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_funcao_membro_equipe'::regclass)" digits="0" id="0" name="id_funcao_membro_equipe" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_funcao_membro_equipe" foreignKey="tb_funcao_membro_equipe_tb_membro_equipe" implied="false" onDeleteCascade="false" table="tb_membro_equipe"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_funcao" nullable="false" remarks="" size="128" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="2" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="tp_funcao" nullable="false" remarks="" size="3" type="varchar"/>
+         <primaryKey column="id_funcao_membro_equipe" sequenceNumberInPK="1"/>
+         <index name="pk_funcao_membro_equipe" unique="true">
+            <column ascending="true" name="id_funcao_membro_equipe"/>
+         </index>
+      </table>
+      <table name="tb_grupo_gestao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_grupo_gestao'::regclass)" digits="0" id="0" name="id_grupo_gestao" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_grupo_gestao" nullable="false" remarks="" size="2147483647" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="tp_grupo_gestao" nullable="false" remarks="P: Planejamento | C: Convênio" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_usuario_alteracao" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_usuario_alteracao" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_alteracao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="8" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <primaryKey column="id_grupo_gestao" sequenceNumberInPK="1"/>
+         <index name="pk_tb_grupo_gestao" unique="true">
+            <column ascending="true" name="id_grupo_gestao"/>
+         </index>
+      </table>
+      <table name="tb_item_checklist" remarks="Tabela utilizada para armazenar os itens relacionados aos tópicos do checklist" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_item_checklist'::regclass)" digits="0" id="0" name="id_item_checklist" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_item_checklist" foreignKey="tb_item_checklist_tb_avaliacao_checklist" implied="false" onDeleteCascade="false" table="tb_avaliacao_checklist"/>
+            <child column="id_item_checklist" foreignKey="tb_item_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao"/>
+            <child column="id_item_checklist" foreignKey="fk_id_item_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao_estratificacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_topico_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_topico_checklist" foreignKey="tb_topico_checklist_tb_item_checklist" implied="false" onDeleteCascade="false" table="tb_topico_checklist"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'''OB''::bpchar'::bpchar" digits="0" id="2" name="tp_item" nullable="false" remarks="OB = Obrigatório; RT = Restritivo; RC = Recomendável" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="cd_item" nullable="false" remarks="" size="5" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_item" nullable="false" remarks="" size="500" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_criterio_avaliacao" nullable="false" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_item_checklist" sequenceNumberInPK="1"/>
+         <index name="tb_item_checklist_pkey" unique="true">
+            <column ascending="true" name="id_item_checklist"/>
+         </index>
+         <index name="idx_tb_item_checklist_id_topico_checklist" unique="false">
+            <column ascending="true" name="id_topico_checklist"/>
+         </index>
+      </table>
+      <table name="tb_local" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_local'::regclass)" digits="0" id="0" name="id_local" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_local" foreignKey="tb_local_tb_destino_ordem_servico" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+            <child column="id_local" foreignKey="tb_local_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_tipo_local" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_tipo_local" foreignKey="tb_tipo_local_tb_local" implied="false" onDeleteCascade="false" table="tb_tipo_local"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_endereco" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_endereco" foreignKey="tb_endereco_tb_local" implied="false" onDeleteCascade="false" table="tb_endereco"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="cd_local" nullable="true" remarks="" size="64" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_local" nullable="false" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_cpf_cnpj_local" nullable="true" remarks="" size="14" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="cd_responsavel" nullable="true" remarks="" size="16" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nm_responsavel" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nr_cpf_cnpj_responsavel" nullable="true" remarks="" size="14" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="cd_local_pai" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_local_pai" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="cd_local_hash" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" defaultValue="'''S''::bpchar'::bpchar" digits="0" id="12" name="in_estabelecimento_cadastrado" nullable="false" remarks="Indica se a resposta da lista de verificação possui um estabelecimento (local da fiscalização) já cadastrado no SIDAGRO (S), ou se ainda não possui cadastro (N)" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="13" name="ds_meio_contato" nullable="true" remarks="" size="64" type="varchar"/>
+         <primaryKey column="id_local" sequenceNumberInPK="1"/>
+         <index name="pk_local" unique="true">
+            <column ascending="true" name="id_local"/>
+         </index>
+         <index name="idx_tb_local_cd_local" unique="false">
+            <column ascending="true" name="cd_local"/>
+         </index>
+         <index name="idx_tb_local_id_endereco" unique="false">
+            <column ascending="true" name="id_endereco"/>
+         </index>
+         <index name="idx_tb_local_id_tipo_local" unique="false">
+            <column ascending="true" name="id_tipo_local"/>
+         </index>
+         <index name="idx_tb_local_nr_cd_local_hash" unique="false">
+            <column ascending="true" name="cd_local_hash"/>
+         </index>
+         <index name="idx_tb_local_nr_cd_local_pai" unique="false">
+            <column ascending="true" name="cd_local_pai"/>
+         </index>
+         <index name="idx_tb_local_nr_cd_responsavel" unique="false">
+            <column ascending="true" name="cd_responsavel"/>
+         </index>
+         <index name="idx_tb_local_nr_cpf_cnpj_local" unique="false">
+            <column ascending="true" name="nr_cpf_cnpj_local"/>
+         </index>
+         <index name="idx_tb_local_nr_cpf_cnpj_responsavel" unique="false">
+            <column ascending="true" name="nr_cpf_cnpj_responsavel"/>
+         </index>
+      </table>
+      <table name="tb_log" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_log'::regclass)" digits="0" id="0" name="id_log" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_log" foreignKey="tb_log_detalhe_id_log_fkey" implied="false" onDeleteCascade="false" table="tb_log_detalhe"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_pagina" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_login_usuario" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_ip" nullable="false" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_entidade" nullable="false" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_id_entidade" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="tp_operacao" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_log" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_package" nullable="true" remarks="" size="150" type="varchar"/>
+         <primaryKey column="id_log" sequenceNumberInPK="1"/>
+         <index name="pk_tb_log" unique="true">
+            <column ascending="true" name="id_log"/>
+         </index>
+      </table>
+      <table name="tb_log_detalhe" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_log_detalhe'::regclass)" digits="0" id="0" name="id_log_detalhe" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_log" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_log" foreignKey="tb_log_detalhe_id_log_fkey" implied="false" onDeleteCascade="false" table="tb_log"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="nm_atributo" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_valor_anterior" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_valor_atual" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_log_detalhe" sequenceNumberInPK="1"/>
+         <index name="pk_tb_log_detalhe" unique="true">
+            <column ascending="true" name="id_log_detalhe"/>
+         </index>
+      </table>
+      <table name="tb_log_requisicao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_log_requisicao'::regclass)" digits="0" id="0" name="id_log_requisicao" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="ds_ip" nullable="false" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="2" name="dt_log" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_recurso" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_http_metodo" nullable="false" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_parametro" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_login_usuario" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="vl_tempo_requisicao" nullable="false" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="cd_status_http_response" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_log_requisicao" sequenceNumberInPK="1"/>
+         <index name="pk_log_requisicao" unique="true">
+            <column ascending="true" name="id_log_requisicao"/>
+         </index>
+      </table>
+      <table name="tb_log_sincronizacao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_log_sincronizacao'::regclass)" digits="0" id="0" name="id_log_sincronizacao" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_log_sincronizacao" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="tb_log_sincronizacao_bkp_inicial"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_cpf_usuario" nullable="true" remarks="CPF do usuario que está sincronizando" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="2" name="dt_sincronizacao" nullable="true" remarks="Data da sincronização" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_sincronizacao_erro" nullable="true" remarks="Indica se deu algum erro na sincronização" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_versao_banco_app" nullable="true" remarks="Versão do banco no aplicativo mobile" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_log_sincronizacao" nullable="true" remarks="Log da sincronização" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_tamanho_banco_app" nullable="true" remarks="Tamanho do banco de dados" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="ob_backup_banco_app" nullable="true" remarks="Binario do banco de dados" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_lista_os_enviadas" nullable="true" remarks="Guarda o código das ordens de serviços que foram extraidas do tablet." size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="9" name="ds_lista_os_baixadas" nullable="true" remarks="Guarda o código das ordens de serviço que foram baixadas da web." size="2147483647" type="text"/>
+         <primaryKey column="id_log_sincronizacao" sequenceNumberInPK="1"/>
+         <index name="pk_log_sincronizacao" unique="true">
+            <column ascending="true" name="id_log_sincronizacao"/>
+         </index>
+      </table>
+      <table name="tb_log_sincronizacao_bkp_inicial" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_log_sincronizacao_bkp_inicial'::regclass)" digits="0" id="0" name="id_log_sincronizacao" nullable="false" remarks="" size="10" type="serial">
+            <parent column="id_log_sincronizacao" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="tb_log_sincronizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_cpf_usuario" nullable="true" remarks="CPF do usuario que está sincronizando" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="2" name="dt_sincronizacao" nullable="true" remarks="Data da sincronização" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_sincronizacao_erro" nullable="true" remarks="Indica se deu algum erro na sincronização" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_versao_banco_app" nullable="true" remarks="Versão do banco no aplicativo mobile" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_log_sincronizacao" nullable="true" remarks="Log da sincronização" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_tamanho_banco_app" nullable="true" remarks="Tamanho do banco de dados" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="ob_backup_banco_app" nullable="true" remarks="Binario do banco de dados" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_lista_os_enviadas" nullable="true" remarks="Guarda o código das ordens de serviços que foram extraidas do tablet." size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="9" name="ds_lista_os_baixadas" nullable="true" remarks="Guarda o código das ordens de serviço que foram baixadas da web." size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="10" name="ds_hashcode_db" nullable="true" remarks="Hashcode MD5 da base de dados enviada do tablet ao sistema." size="100" type="varchar"/>
+         <primaryKey column="id_log_sincronizacao" sequenceNumberInPK="1"/>
+         <index name="pk_log_sincronizacao_bkp_inicial" unique="true">
+            <column ascending="true" name="id_log_sincronizacao"/>
+         </index>
+      </table>
+      <table name="tb_log_sincronizacao_infox" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_log_sincronizacao" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_cpf_usuario" nullable="true" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="2" name="dt_sincronizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_sincronizacao_erro" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_versao_banco_app" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_log_sincronizacao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_tamanho_banco_app" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="ob_backup_banco_app" nullable="true" remarks="" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_lista_os_enviadas" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="9" name="ds_lista_os_baixadas" nullable="true" remarks="" size="2147483647" type="text"/>
+      </table>
+      <table name="tb_marca_veiculo" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_marca_veiculo'::regclass)" digits="0" id="0" name="id_marca_veiculo" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_marca_veiculo" foreignKey="tb_marca_veiculo_tb_modelo_veiculo" implied="false" onDeleteCascade="false" table="tb_modelo_veiculo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_marca_veiculo" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="8" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_marca_veiculo" sequenceNumberInPK="1"/>
+         <index name="pk_marca_veiculo" unique="true">
+            <column ascending="true" name="id_marca_veiculo"/>
+         </index>
+      </table>
+      <table name="tb_membro_equipe" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_membro_equipe'::regclass)" digits="0" id="0" name="id_membro_equipe" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_membro_equipe" foreignKey="tb_membro_equipe_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_finalidade_destino"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_membro_equipe" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_funcao_membro_equipe" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_funcao_membro_equipe" foreignKey="tb_funcao_membro_equipe_tb_membro_equipe" implied="false" onDeleteCascade="false" table="tb_funcao_membro_equipe"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="nr_cpf_membro_equipe" nullable="false" remarks="" size="11" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_membro_equipe" nullable="false" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="5" name="in_funcionario_orgao" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_instituicao" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="7" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="8" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="9" name="id_coordenada_entrada" nullable="true" remarks="Coordenada geografica no momento em que o membro entrou na equipe." size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="10" name="id_coordenada_saida" nullable="true" remarks="Coordenada geografica no momento em que o membro saiu da equipe." size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="11" name="dt_entrada_membro" nullable="true" remarks="Data em que o membro entrou na equipe" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="12" name="dt_saida_membro" nullable="true" remarks="Data em que o membro saiu da equipe" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="13" name="in_ativo" nullable="false" remarks="Indica se o membro está ativo na equipe." size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="14" name="nr_matricula_funcionario" nullable="true" remarks="Matricula do funcionario membro da equipe" size="30" type="varchar"/>
+         <primaryKey column="id_membro_equipe" sequenceNumberInPK="1"/>
+         <index name="pk_membro_equipe" unique="true">
+            <column ascending="true" name="id_membro_equipe"/>
+         </index>
+         <index name="idx_tb_membro_equipe_id_coordenada_entrada" unique="false">
+            <column ascending="true" name="id_coordenada_entrada"/>
+         </index>
+         <index name="idx_tb_membro_equipe_id_coordenada_saida" unique="false">
+            <column ascending="true" name="id_coordenada_saida"/>
+         </index>
+         <index name="idx_tb_membro_equipe_id_funcao_membro_equipe" unique="false">
+            <column ascending="true" name="id_funcao_membro_equipe"/>
+         </index>
+         <index name="idx_tb_membro_equipe_id_ordem_servico" unique="false">
+            <column ascending="true" name="id_ordem_servico"/>
+         </index>
+         <index name="idx_tb_membro_equipe_nr_cpf_membro_equipe" unique="false">
+            <column ascending="true" name="nr_cpf_membro_equipe"/>
+         </index>
+         <index name="idx_tb_membro_equipe_nr_matricula_funcionario" unique="false">
+            <column ascending="true" name="nr_matricula_funcionario"/>
+         </index>
+      </table>
+      <table name="tb_modelo_veiculo" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_modelo_veiculo'::regclass)" digits="0" id="0" name="id_modelo_veiculo" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_modelo_veiculo" foreignKey="tb_modelo_veiculo_tb_veiculo" implied="false" onDeleteCascade="false" table="tb_veiculo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_marca_veiculo" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_marca_veiculo" foreignKey="tb_marca_veiculo_tb_modelo_veiculo" implied="false" onDeleteCascade="false" table="tb_marca_veiculo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="cd_modelo" nullable="false" remarks="" size="16" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_modelo" nullable="false" remarks="" size="64" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="10" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_modelo_veiculo" sequenceNumberInPK="1"/>
+         <index name="pk_modelo_veiculo" unique="true">
+            <column ascending="true" name="id_modelo_veiculo"/>
+         </index>
+      </table>
+      <table name="tb_municipio" remarks="Tabela referente a municípios dos estados brasileiros" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_municipio'::regclass)" digits="0" id="0" name="id_municipio" nullable="false" remarks="Identificador de município" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_estado" nullable="false" remarks="Identificador do estado" size="10" type="int4">
+            <parent column="id_estado" foreignKey="tb_municipio_id_estado_fkey" implied="false" onDeleteCascade="false" table="tb_estado"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_municipio" nullable="false" remarks="Descrição do município" size="50" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_municipio_ibge" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_municipio" sequenceNumberInPK="1"/>
+         <index name="tb_municipio_pkey" unique="true">
+            <column ascending="true" name="id_municipio"/>
+         </index>
+         <index name="idx_tb_municipio_cd_municipio" unique="false">
+            <column ascending="true" name="cd_municipio_ibge"/>
+         </index>
+         <index name="idx_tb_municipio_cd_municipio2" unique="false"/>
+         <index name="idx_tb_municipio_id_estado" unique="false">
+            <column ascending="true" name="id_estado"/>
+         </index>
+         <index name="uc_municipio_01" unique="true">
+            <column ascending="true" name="cd_municipio_ibge"/>
+         </index>
+      </table>
+      <table name="tb_ocorrencia" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_ocorrencia'::regclass)" digits="0" id="0" name="id_ocorrencia" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_ocorrencia" foreignKey="tb_resposta_avaliacao_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_ocorrencia_arquivo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_destino_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_destino_ordem_servico" foreignKey="tb_destino_ordem_servico_tb_ocorrencia" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_tipo_ocorrencia" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_tipo_ocorrencia" foreignKey="tb_tipo_ocorrencia_tb_ocorrencia" implied="false" onDeleteCascade="false" table="tb_tipo_ocorrencia"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="ds_ocorrencia" nullable="false" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_ocorrencia" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="5" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_ocorrencia_hash" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_ocorrencia" sequenceNumberInPK="1"/>
+         <index name="pk_ocorrencia" unique="true">
+            <column ascending="true" name="id_ocorrencia"/>
+         </index>
+         <index name="idx_tb_ocorrencia_id_destino_ordem_servico" unique="false">
+            <column ascending="true" name="id_destino_ordem_servico"/>
+         </index>
+         <index name="idx_tb_ocorrencia_id_tipo_ocorrencia" unique="false">
+            <column ascending="true" name="id_tipo_ocorrencia"/>
+         </index>
+      </table>
+      <table name="tb_ocorrencia_arquivo" remarks="Tabela utilizada para armazenar evidencias em forma de fotos oriundas do aplicativo mobile" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_ocorrencia_arquivo'::regclass)" digits="0" id="0" name="id_ocorrencia_arquivo" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_ocorrencia" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_ocorrencia" foreignKey="tb_resposta_avaliacao_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_ocorrencia"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_arquivo_bin" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_arquivo_bin" foreignKey="tb_arquivo_bin_tb_ocorrencia_arquivo" implied="false" onDeleteCascade="false" table="tb_arquivo_bin"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="3" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <primaryKey column="id_ocorrencia_arquivo" sequenceNumberInPK="1"/>
+         <index name="tb_ocorrencia_arquivo_pkey" unique="true">
+            <column ascending="true" name="id_ocorrencia_arquivo"/>
+         </index>
+         <index name="idx_tb_ocorrencia_arquivo_id_arquivo_bin" unique="false">
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+         <index name="idx_tb_ocorrencia_arquivo_id_ocorrencia" unique="false">
+            <column ascending="true" name="id_ocorrencia"/>
+         </index>
+         <index name="tb_resposta_avaliacao_tb_resposta_avaliacao_arquivo_uc" unique="true">
+            <column ascending="true" name="id_ocorrencia"/>
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+      </table>
+      <table name="tb_ordem_servico" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_ordem_servico'::regclass)" digits="0" id="0" name="id_ordem_servico" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_abastecimento_veiculo" implied="false" onDeleteCascade="false" table="tb_abastecimento_veiculo"/>
+            <child column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_destino_ordem_servico" implied="false" onDeleteCascade="false" table="tb_destino_ordem_servico"/>
+            <child column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_membro_equipe" implied="false" onDeleteCascade="false" table="tb_membro_equipe"/>
+            <child column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_veiculo" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_veiculo" foreignKey="tb_veiculo_tb_ordem_servico" implied="false" onDeleteCascade="false" table="tb_veiculo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_situacao_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_situacao_ordem_servico" foreignKey="tb_situacao_ordem_servico_tb_ordem_servico" implied="false" onDeleteCascade="false" table="tb_situacao_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_coordenada_abertura" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_ordem_servico_abertura" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_coordenada_encerramento" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_coordenada_geografica" foreignKey="tb_coordenada_geografica_tb_ordem_servico_encerramento" implied="false" onDeleteCascade="false" table="tb_coordenada_geografica"/>
+         </column>
+         <column autoUpdated="true" defaultValue="nextval('sq_cd_ordem_servico'::regclass)" digits="0" id="5" name="cd_ordem_servico" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="6" name="tp_ordem_servico" nullable="false" remarks="D: Digital M: Manual" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nr_cpf_emitente" nullable="false" remarks="" size="11" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_emitente" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_inicial" nullable="true" remarks="Data que a ASV deve ser iniciada" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="10" name="dt_final" nullable="true" remarks="Data que deve ser finalizada a ASV" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="11" name="nr_hodometro_inicial" nullable="true" remarks="" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="nr_hodometro_final" nullable="true" remarks="" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="13" name="dt_aprovacao_reprovacao_os" nullable="true" remarks="data da autorizao ou rejeicao da ASV" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="14" name="dt_abertura_os" nullable="true" remarks="data de abertura (na hora q salva a abertura da asv no tablet)" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_encerramento_os" nullable="true" remarks="data de chegada/encerramento da asv" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="16" name="cd_usuario_aprov_reprov" nullable="true" remarks="codigo do usuário que autorizou / rejeitou a ASV" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="17" name="nm_usuario_aprov_reprov" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="18" name="ds_observacao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="19" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="20" name="nm_usuario_cadastro" nullable="false" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="21" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="22" name="cd_usuario_alteracao" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="23" name="nm_usuario_alteracao" nullable="true" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="24" name="dt_alteracao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="25" name="cd_local_responsavel" nullable="false" remarks="Código da localização responsável pela OS.  No IMA: Unidade Administrativa" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="26" name="nm_local_responsavel" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="27" name="meio_contato_local_responsavel" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="28" name="ds_cargo_aprov_reprov" nullable="true" remarks="Cargo do usuário no orgão(empresa)" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="29" name="nr_mat_usuario_aprov_reprov" nullable="true" remarks="Numero da matricula do usuario no orgão(empresa) que aprovou ou reprovou a OS" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="30" name="ds_motivo_cancelamento" nullable="true" remarks="Motivo de cancelamento da Ordem de Serviço" size="256" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="31" name="nr_versao_sincronizador" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_ordem_servico" sequenceNumberInPK="1"/>
+         <index name="pk_ordem_servico" unique="true">
+            <column ascending="true" name="id_ordem_servico"/>
+         </index>
+         <index name="idx_tb_ordem_servico_cd_local_responsavel" unique="false">
+            <column ascending="true" name="cd_local_responsavel"/>
+         </index>
+         <index name="idx_tb_ordem_servico_cd_ordem_servico" unique="false">
+            <column ascending="true" name="cd_ordem_servico"/>
+         </index>
+         <index name="idx_tb_ordem_servico_id_coordenada_abertura" unique="false">
+            <column ascending="true" name="id_coordenada_abertura"/>
+         </index>
+         <index name="idx_tb_ordem_servico_id_coordenada_encerramento" unique="false">
+            <column ascending="true" name="id_coordenada_encerramento"/>
+         </index>
+         <index name="idx_tb_ordem_servico_id_situacao_ordem_servico" unique="false">
+            <column ascending="true" name="id_situacao_ordem_servico"/>
+         </index>
+         <index name="idx_tb_ordem_servico_id_veiculo" unique="false">
+            <column ascending="true" name="id_veiculo"/>
+         </index>
+      </table>
+      <table name="tb_parametro_sistema" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_parametro_sistema'::regclass)" digits="0" id="0" name="id_parametro_sistema" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_variavel" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_variavel" nullable="false" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="vl_variavel" nullable="false" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="10" name="in_sistema" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="11" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="12" name="in_sincronizador" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_parametro_sistema" sequenceNumberInPK="1"/>
+         <index name="pk_parametro_sistema" unique="true">
+            <column ascending="true" name="id_parametro_sistema"/>
+         </index>
+      </table>
+      <table name="tb_planejamento_fisc_finalidade" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_planejamento_fisc_finalidade'::regclass)" digits="0" id="0" name="id_planejamento_fisc_finalidade" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_finalidade_planejamento" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_planejamento_fiscalizacao" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_planejamento_fisc_finalidade" sequenceNumberInPK="1"/>
+         <index name="pk_planejamento_fisc_finalidade" unique="true">
+            <column ascending="true" name="id_planejamento_fisc_finalidade"/>
+         </index>
+         <index name="idx_tb_plan_fisc_fin_id_finalidade_planejamento" unique="false">
+            <column ascending="true" name="id_finalidade_planejamento"/>
+         </index>
+         <index name="idx_tb_plan_fisc_fin_id_planejamento_fiscalizacao" unique="false">
+            <column ascending="true" name="id_planejamento_fiscalizacao"/>
+         </index>
+      </table>
+      <table name="tb_planejamento_fiscalizacao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_planejamento_fiscalizacao'::regclass)" digits="0" id="0" name="id_planejamento_fiscalizacao" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_planejamento_fiscalizacao" foreignKey="tb_planejamento_fiscalizacao_tb_checklist_atividade" implied="false" onDeleteCascade="false" table="tb_checklist_finalidade_planejamento"/>
+            <child column="id_planejamento_fiscalizacao" foreignKey="tb_planejamento_fiscalizacao_tb_finalidade_destino" implied="false" onDeleteCascade="false" table="tb_finalidade_destino"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="7" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="8" name="dt_inicio_ciclo" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_fim_ciclo" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="10" name="id_grupo_gestao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="11" name="id_acao_executora" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_planejamento_fiscalizacao" sequenceNumberInPK="1"/>
+         <index name="pk_planejamento_fiscalizacao" unique="true">
+            <column ascending="true" name="id_planejamento_fiscalizacao"/>
+         </index>
+         <index name="idx_tb_planejamento_fiscalizacao_id_acao_executora" unique="false">
+            <column ascending="true" name="id_acao_executora"/>
+         </index>
+         <index name="idx_tb_planejamento_fiscalizacao_id_grupo_gestao" unique="false">
+            <column ascending="true" name="id_grupo_gestao"/>
+         </index>
+      </table>
+      <table name="tb_resposta_avaliacao" remarks="Tabela utilizada para armazenar as respostas relacionadas aos itens do checklist fornecidas pelo servidor do IMA via tablets" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_resposta_avaliacao'::regclass)" digits="0" id="0" name="id_resposta_avaliacao" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_resposta_avaliacao" foreignKey="tb_resposta_avaliacao_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao_arquivo"/>
+            <child column="id_resposta_avaliacao" foreignKey="fk_id_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao_estratificacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_avaliacao_checklist" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_avaliacao_checklist" foreignKey="tb_avaliacao_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_avaliacao_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_resposta_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_resposta_checklist" foreignKey="tb_resposta_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="ds_observacao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="4" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_evidencia_objetiva" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_item_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_item_checklist" foreignKey="tb_item_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_item_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="8" name="tp_avaliacao" nullable="false" remarks="CF = Conforme; NC = Não Conforme; NA = Não se Aplica;" size="2" type="bpchar"/>
+         <primaryKey column="id_resposta_avaliacao" sequenceNumberInPK="1"/>
+         <index name="tb_resposta_avaliacao_pkey" unique="true">
+            <column ascending="true" name="id_resposta_avaliacao"/>
+         </index>
+         <index name="idx_tb_resp_avaliacao_id_avaliacao_checklist" unique="false">
+            <column ascending="true" name="id_avaliacao_checklist"/>
+         </index>
+         <index name="idx_tb_resp_avaliacao_id_item_checklist" unique="false">
+            <column ascending="true" name="id_item_checklist"/>
+         </index>
+         <index name="idx_tb_resp_avaliacao_id_resposta_checklist" unique="false">
+            <column ascending="true" name="id_resposta_checklist"/>
+         </index>
+         <index name="tb_resposta_avaliacao_id_avaliacao_checklist_id_resposta_ch_key" unique="true">
+            <column ascending="true" name="id_avaliacao_checklist"/>
+            <column ascending="true" name="id_resposta_checklist"/>
+         </index>
+      </table>
+      <table name="tb_resposta_avaliacao_arquivo" remarks="Tabela utilizada para armazenar evidencias em forma de arquivo fornecidas pelo servidor do IMA via tablets" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_resposta_avaliacao_arquivo'::regclass)" digits="0" id="0" name="id_resposta_avaliacao_arquivo" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_arquivo_bin" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_arquivo_bin" foreignKey="tb_arquivo_bin_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_arquivo_bin"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_resposta_avaliacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_resposta_avaliacao" foreignKey="tb_resposta_avaliacao_tb_resposta_avaliacao_arquivo" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="3" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <primaryKey column="id_resposta_avaliacao_arquivo" sequenceNumberInPK="1"/>
+         <index name="tb_resposta_avaliacao_arquivo_pkey" unique="true">
+            <column ascending="true" name="id_resposta_avaliacao_arquivo"/>
+         </index>
+         <index name="idx_tb_resp_avaliacao_arquivo_id_arquivo_bin" unique="false">
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+         <index name="idx_tb_resp_avaliacao_arquivo_id_resposta_avaliacao" unique="false">
+            <column ascending="true" name="id_resposta_avaliacao"/>
+         </index>
+         <index name="tb_resposta_avaliacao_arquivo_id_arquivo_bin_id_resposta_av_key" unique="true">
+            <column ascending="true" name="id_arquivo_bin"/>
+            <column ascending="true" name="id_resposta_avaliacao"/>
+         </index>
+      </table>
+      <table name="tb_resposta_avaliacao_estratificacao" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_resposta_avaliacao_estratificacao'::regclass)" digits="0" id="0" name="id_resposta_avaliacao_estratificacao" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_item_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_item_checklist" foreignKey="fk_id_item_checklist" implied="false" onDeleteCascade="false" table="tb_item_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_estratificacao" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_estratificacao" foreignKey="fk_id_estratificacao" implied="false" onDeleteCascade="false" table="tb_estratificacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="qt_animais" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_grupo_especie" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_grupo_especie" foreignKey="fk_id_grupo_especie" implied="false" onDeleteCascade="false" table="tb_grupo_especie"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_especie" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_especie" foreignKey="fk_id_especie" implied="false" onDeleteCascade="false" table="tb_especie"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="id_resposta_checklist" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_resposta_checklist" foreignKey="fk_id_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="7" name="id_resposta_avaliacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_resposta_avaliacao" foreignKey="fk_id_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="8" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <primaryKey column="id_resposta_avaliacao_estratificacao" sequenceNumberInPK="1"/>
+         <index name="pk_resposta_avaliacao_estratificacao" unique="true">
+            <column ascending="true" name="id_resposta_avaliacao_estratificacao"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_01" unique="false">
+            <column ascending="true" name="id_item_checklist"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_02" unique="false">
+            <column ascending="true" name="id_estratificacao"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_03" unique="false">
+            <column ascending="true" name="id_grupo_especie"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_04" unique="false">
+            <column ascending="true" name="id_especie"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_05" unique="false">
+            <column ascending="true" name="id_resposta_checklist"/>
+         </index>
+         <index name="idx_tb_resposta_avaliacao_estratificacao_06" unique="false">
+            <column ascending="true" name="id_resposta_avaliacao"/>
+         </index>
+      </table>
+      <table name="tb_resposta_checklist" remarks="Armazena as respostas das listas de verificação (Checklists), seja origem via tablet (digital) ou WEB (manual)" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_resposta_checklist'::regclass)" digits="0" id="0" name="id_resposta_checklist" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_resposta_checklist" foreignKey="tb_resposta_checklist_tb_resposta_avaliacao" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao"/>
+            <child column="id_resposta_checklist" foreignKey="fk_id_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_resposta_avaliacao_estratificacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_checklist" foreignKey="tb_checklist_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_checklist_finalidade_planejamento" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_checklist_finalidade_planejamento" foreignKey="tb_checklist_atividade_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_checklist_finalidade_planejamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_local" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_local" foreignKey="tb_local_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_local"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_ordem_servico" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_ordem_servico" foreignKey="tb_ordem_servico_tb_resposta_checklist" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="nr_termo" nullable="false" remarks="" size="25" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'''D''::bpchar'::bpchar" digits="0" id="7" name="tp_termo" nullable="false" remarks="Tipos do termo: D(Digital, origem Tablets), M(Manual, origem WEB)" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="8" name="dt_fiscalizacao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="9" name="nr_cpf_responsavel" nullable="true" remarks="" size="11" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_responsavel" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="nm_estabelecimento_fiscalizado" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="tp_documento_responsavel" nullable="true" remarks="" size="4" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="13" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="14" name="nm_usuario_cadastro" nullable="false" remarks="" size="256" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="15" name="in_concluido" nullable="false" remarks="Indica se a lista de verificação está concluída, ou seja, respondida." size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::character varying" digits="0" id="16" name="in_recebido_servidor" nullable="false" remarks="Indica se o registro foi recebido do aplicativo mobile via sincronização." size="1" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="17" name="dt_recebido_servidor" nullable="true" remarks="Data em que o sistema/servidor recebeu o registro via sincronização." size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="18" name="ds_orientacao_complementar" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="19" name="nr_mat_usuario_cadastro" nullable="true" remarks="Numero da matricula do usuario no orgão(empresa)" size="30" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="20" name="nr_serie" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="21" name="tp_fiscalizacao" nullable="true" remarks="Tipos do termo: P(Presencial), R(Remota, origem WEB)" size="1" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="22" name="ds_justificativa_cancelamento" nullable="true" remarks="" size="500" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'A'::bpchar" digits="0" id="23" name="in_status_checklist" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="24" name="nm_usuario_atualizacao" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="25" name="cd_usuario_atualizacao" nullable="true" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="26" name="dt_atualizacao_cancelamento" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="27" name="nr_protocolo" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="28" name="nr_ocorrencia" nullable="true" remarks="" size="11" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="29" name="dt_atualizacao_sisbravet" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_resposta_checklist" sequenceNumberInPK="1"/>
+         <index name="tb_resposta_checklist_pkey" unique="true">
+            <column ascending="true" name="id_resposta_checklist"/>
+         </index>
+         <index name="idx_tb_resp_checklist_id_checklist" unique="false">
+            <column ascending="true" name="id_checklist"/>
+         </index>
+         <index name="idx_tb_resp_checklist_id_checklist_finalidade_planejamento" unique="false">
+            <column ascending="true" name="id_checklist_finalidade_planejamento"/>
+         </index>
+         <index name="idx_tb_resp_checklist_id_local" unique="false">
+            <column ascending="true" name="id_local"/>
+         </index>
+         <index name="idx_tb_resp_checklist_id_ordem_servico" unique="false">
+            <column ascending="true" name="id_ordem_servico"/>
+         </index>
+         <index name="idx_tb_resp_checklist_nr_cpf_responsavel" unique="false">
+            <column ascending="true" name="nr_cpf_responsavel"/>
+         </index>
+         <index name="idx_tb_resp_checklist_nr_mat_usuario_cadastro" unique="false">
+            <column ascending="true" name="nr_mat_usuario_cadastro"/>
+         </index>
+         <index name="idx_tb_resp_checklist_nr_termo" unique="false">
+            <column ascending="true" name="nr_termo"/>
+         </index>
+      </table>
+      <table name="tb_script_app_mobile" remarks="para armazenar scripts de criação do banco de dados (sqlite) no aplicativo mobile" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_script_app_mobile'::regclass)" digits="0" id="0" name="id_script_app_mobile" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_versao_banco" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="2" name="dt_cadastro_script" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_script" nullable="false" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_script_app_mobile" sequenceNumberInPK="1"/>
+         <index name="pk_script_app_mobile" unique="true">
+            <column ascending="true" name="id_script_app_mobile"/>
+         </index>
+      </table>
+      <table name="tb_sincronizador_apk" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_sincronizador_apk'::regclass)" digits="0" id="0" name="id_sincronizador_apk" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="nr_versao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_versao" nullable="false" remarks="" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="tp_ambiente" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="tp_arquivo" nullable="false" remarks="" size="3" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nm_arquivo" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_tamanho" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="ob_arquivo" nullable="false" remarks="" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_release_notes" nullable="false" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <primaryKey column="id_sincronizador_apk" sequenceNumberInPK="1"/>
+         <index name="pk_tb_sincronizador_apk" unique="true">
+            <column ascending="true" name="id_sincronizador_apk"/>
+         </index>
+      </table>
+      <table name="tb_situacao_ordem_servico" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_situacao_ordem_servico'::regclass)" digits="0" id="0" name="id_situacao_ordem_servico" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_situacao_ordem_servico" foreignKey="tb_situacao_ordem_servico_tb_ordem_servico" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="sg_situacao_ordem_servico" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_situacao_ordem_servico" nullable="false" remarks="" size="64" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_situacao_ordem_servico" sequenceNumberInPK="1"/>
+         <index name="pk_situacao_ordem_servico" unique="true">
+            <column ascending="true" name="id_situacao_ordem_servico"/>
+         </index>
+      </table>
+      <table name="tb_tipo_local" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tipo_local'::regclass)" digits="0" id="0" name="id_tipo_local" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_tipo_local" foreignKey="tb_tipo_local_tb_local" implied="false" onDeleteCascade="false" table="tb_local"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_tipo_local" nullable="false" remarks="" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_tipo_local" nullable="false" remarks="" size="64" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_local_possui_cpf_cnpj" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="4" name="in_local_possui_responsavel" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="5" name="in_local_possui_local_pai" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="6" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="nm_view_fonte_dados" nullable="true" remarks="" size="64" type="varchar"/>
+         <primaryKey column="id_tipo_local" sequenceNumberInPK="1"/>
+         <index name="pk_tipo_local" unique="true">
+            <column ascending="true" name="id_tipo_local"/>
+         </index>
+      </table>
+      <table name="tb_tipo_ocorrencia" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tipo_ocorrencia'::regclass)" digits="0" id="0" name="id_tipo_ocorrencia" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_tipo_ocorrencia" foreignKey="tb_tipo_ocorrencia_tb_ocorrencia" implied="false" onDeleteCascade="false" table="tb_ocorrencia"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_tipo_ocorrencia" nullable="false" remarks="" size="128" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="2" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_tipo_ocorrencia" sequenceNumberInPK="1"/>
+         <index name="pk_tipo_ocorrencia" unique="true">
+            <column ascending="true" name="id_tipo_ocorrencia"/>
+         </index>
+      </table>
+      <table name="tb_tipo_pesquisa_local" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tipo_pesquisa_local'::regclass)" digits="0" id="0" name="id_tipo_pesquisa_local" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="ds_tipo_pesquisa_local" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="cd_tipo_pesquisa_local" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_ordem" nullable="true" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_tipo_pesquisa_local" sequenceNumberInPK="1"/>
+         <index name="pk_tipo_pesquisa_local" unique="true">
+            <column ascending="true" name="id_tipo_pesquisa_local"/>
+         </index>
+      </table>
+      <table name="tb_topico_checklist" remarks="Tabela utilizada para armazenar os tópicos do checklist" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('fiscal.sq_topico_checklist'::regclass)" digits="0" id="0" name="id_topico_checklist" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_topico_checklist" foreignKey="tb_topico_checklist_tb_item_checklist" implied="false" onDeleteCascade="false" table="tb_item_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_checklist" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_checklist" foreignKey="tb_checklist_tb_topico_checklist" implied="false" onDeleteCascade="false" table="tb_checklist"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_topico" nullable="false" remarks="" size="250" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'''S''::bpchar'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_topico" nullable="true" remarks="Numero do topico do Checklist (gerado automaticamente pelo sistema)" size="10" type="int4"/>
+         <primaryKey column="id_topico_checklist" sequenceNumberInPK="1"/>
+         <index name="tb_topico_checklist_pkey" unique="true">
+            <column ascending="true" name="id_topico_checklist"/>
+         </index>
+         <index name="idx_tb_topico_checklist_id_checklist" unique="false">
+            <column ascending="true" name="id_checklist"/>
+         </index>
+      </table>
+      <table name="tb_veiculo" remarks="" schema="fiscal" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_veiculo'::regclass)" digits="0" id="0" name="id_veiculo" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_veiculo" foreignKey="tb_veiculo_tb_ordem_servico" implied="false" onDeleteCascade="false" table="tb_ordem_servico"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_modelo_veiculo" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_modelo_veiculo" foreignKey="tb_modelo_veiculo_tb_veiculo" implied="false" onDeleteCascade="false" table="tb_modelo_veiculo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="cd_local_responsavel" nullable="false" remarks="Código da localização responsável pela OS.  No IMA: Unidade Administrativa" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_local_responsavel" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_placa" nullable="false" remarks="" size="7" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_ano_fabricacao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="6" name="nr_ano_modelo" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="tp_combustivel" nullable="false" remarks="GAS: Gasolina,  ETL: Etanol, GAE: Gasolina e Etanol, DIE: Diesel, GNV: Gás natural, NIF: Não Informada." size="3" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_cor" nullable="false" remarks="" size="16" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="nr_chassi" nullable="false" remarks="" size="17" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="cd_usuario_cadastro" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="nm_usuario_cadastro" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="12" name="dt_cadastro" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="13" name="cd_usuario_alteracao" nullable="false" remarks="" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="14" name="nm_usuario_alteracao" nullable="false" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_alteracao" nullable="false" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="16" name="in_ativo" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_veiculo" sequenceNumberInPK="1"/>
+         <index name="pk_veiculo" unique="true">
+            <column ascending="true" name="id_veiculo"/>
+         </index>
+         <index name="idx_tb_veiculo_id_modelo_veiculo" unique="false">
+            <column ascending="true" name="id_modelo_veiculo"/>
+         </index>
+      </table>
+      <table name="vw_local_destino" remarks="" schema="fiscal" type="VIEW">
+         <column autoUpdated="false" digits="0" id="0" name="pk_local_destino" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="1" name="cd_tipo_destino" nullable="true" remarks="" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="cd_local_destino" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_local_destino" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="4" name="nr_cpf_cnpj_local_destino" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_local_pai" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="6" name="nm_local_pai" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="7" name="cd_responsavel" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="8" name="nm_responsavel" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="9" name="nr_cpf_cnpj_responsavel" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="10" name="nm_logradouro" nullable="true" remarks="" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="11" name="nr_endereco" nullable="true" remarks="" size="19" type="varchar15"/>
+         <column autoUpdated="false" digits="0" id="12" name="nm_bairro" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="13" name="nr_cep" nullable="true" remarks="" size="13" type="cep"/>
+         <column autoUpdated="false" digits="0" id="14" name="ds_complemento" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="15" name="cd_municipio_ibge" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="16" name="ds_municipio" nullable="true" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="17" name="cd_estado" nullable="true" remarks="" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="18" name="ds_informacao_adicional" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="19" name="ds_meio_contato" nullable="true" remarks="" size="100" type="varchar"/>
+      </table>
+      <table name="vw_membro_equipe" remarks="" schema="fiscal" type="VIEW">
+         <column autoUpdated="false" digits="0" id="0" name="pk_membro_equipe" nullable="true" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="cd_membro_equipe" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_membro_equipe" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nr_cpf_membro_equipe" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_email_membro_equipe" nullable="true" remarks="" size="100" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="nr_matricula_funcionario" nullable="true" remarks="" size="30" type="varchar"/>
+      </table>
+   </tables>
+</database>

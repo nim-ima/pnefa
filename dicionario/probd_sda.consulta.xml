@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database name="probd_sda" schema="consulta" type="PostgreSQL - 9.5.3">
+   <tables>
+      <table name="tb_estratificacao_gta_emitida_pga" remarks="" schema="consulta" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('consulta.sq_estratificacao_gta_emitida_pga'::regclass)" digits="0" id="0" name="id_estratificacao_gta_emitida_pga" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_gta_emitida_pga" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_gta_emitida_pga" foreignKey="rr_estr_gta_emitida" implied="false" onDeleteCascade="false" table="tb_gta_emitida_pga"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="estratificacao" nullable="true" remarks="" size="6" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="gta_emitida" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_gta_emitida_estratificacao" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="5" name="qt_enviada" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="6" name="qt_recebida" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_estratificacao" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_estratificacao" foreignKey="fk_tb_estratificacao_gta_emitida_pga_estrat" implied="false" onDeleteCascade="false" table="tb_estratificacao"/>
+         </column>
+         <primaryKey column="id_estratificacao_gta_emitida_pga" sequenceNumberInPK="1"/>
+         <index name="pk_estratificacao_gta_emitida_pga" unique="true">
+            <column ascending="true" name="id_estratificacao_gta_emitida_pga"/>
+         </index>
+      </table>
+      <table name="tb_gta_emitida_pga" remarks="" schema="consulta" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('consulta.sq_gta_emitida_pga'::regclass)" digits="0" id="0" name="id_gta_emitida_pga" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_gta_emitida_pga" foreignKey="rr_estr_gta_emitida" implied="false" onDeleteCascade="false" table="tb_estratificacao_gta_emitida_pga"/>
+            <child column="id_gta_emitida_pga" foreignKey="rr_meio_transp_gta_emitida" implied="false" onDeleteCascade="false" table="tb_meio_transp_gta_emitida_pga"/>
+            <child column="id_gta_emitida_pga" foreignKey="fk_tb_noventena_gta_emitida_pga_gta_emitida" implied="false" onDeleteCascade="false" table="tb_noventena_gta_emitida_pga"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cpf_cnpj_destino" nullable="true" remarks="" size="18" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="cpf_cnpj_origem" nullable="true" remarks="" size="18" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_etapa_vacinacao1" nullable="true" remarks="" size="40" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_etapa_vacinacao2" nullable="true" remarks="" size="40" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_etapa_vacinacao3" nullable="true" remarks="" size="40" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="ds_obs_alteracao" nullable="true" remarks="" size="500" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_observacao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_serie_gta" nullable="true" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="9" name="dt_chegada" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="10" name="dt_emissao" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="11" name="dt_saida_efetiva" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="12" name="dt_vacinacao1" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="13" name="dt_vacinacao2" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="14" name="dt_vacinacao3" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="15" name="dt_validade" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="16" name="id_codigo_destino" nullable="true" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="17" name="id_codigo_origem" nullable="true" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="18" name="id_doenca_vacinacao1" nullable="true" remarks="" size="4" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="19" name="id_doenca_vacinacao2" nullable="true" remarks="" size="4" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="20" name="id_doenca_vacinacao3" nullable="true" remarks="" size="4" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="21" name="id_especie_mapa" nullable="true" remarks="" size="5" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="22" name="id_finalidade_gta_mapa" nullable="true" remarks="" size="2" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="23" name="id_grupo_especie" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="24" name="id_municipio_destino_mapa" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="25" name="id_municipio_origem_mapa" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="26" name="id_oesa" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="27" name="id_protocolo_gta_emitida" nullable="true" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="28" name="id_status_gta" nullable="true" remarks="" size="2" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="29" name="id_tipo_destino" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="30" name="id_tipo_origem" nullable="true" remarks="" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="31" name="id_uf" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="32" name="id_uf_destino" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="33" name="id_uf_origem" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="34" name="nm_destino" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="35" name="nm_estabelecimento_destino" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="36" name="nm_estabelecimento_origem" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="37" name="nm_origem" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="38" name="nr_certificacao" nullable="true" remarks="" size="15" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="39" name="nr_cnpj_emitente" nullable="true" remarks="" size="18" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="40" name="nr_cod_barras_gta" nullable="true" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="41" name="nr_cpf" nullable="true" remarks="" size="14" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="42" name="nr_gta" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="43" name="nr_hora_emissao" nullable="true" remarks="" size="8" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="44" name="nr_lacre" nullable="true" remarks="" size="20" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="45" name="id_especie" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_especie" foreignKey="fk_tb_gta_emitida_pga_especie" implied="false" onDeleteCascade="false" table="tb_especie"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="46" name="id_tipo_finalidade_gta" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_tipo_finalidade_gta" foreignKey="fk_tb_gta_emitida_pga_finalidade" implied="false" onDeleteCascade="false" table="tb_tipo_finalidade_gta"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="47" name="id_municipio_destino" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_municipio" foreignKey="fk_tb_gta_emitida_municipio_destino" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="48" name="id_gta_origem_outro_estado" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_gta_origem_outro_estado" foreignKey="fk_tb_gta_emitida_pga_id_gta_origem_oe" implied="false" onDeleteCascade="false" table="tb_gta_origem_outro_estado"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="49" name="id_municipio_origem" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="50" name="status_gta" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="51" name="in_entrada_oe" nullable="true" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_gta_emitida_pga" sequenceNumberInPK="1"/>
+         <index name="pk_gta_emitida_pga" unique="true">
+            <column ascending="true" name="id_gta_emitida_pga"/>
+         </index>
+      </table>
+      <table name="tb_meio_transp_gta_emitida_pga" remarks="" schema="consulta" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('consulta.sq_meio_transp_gta_emitida_pga'::regclass)" digits="0" id="0" name="id_meio_transp_gta_emitida_pga" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_gta_emitida_pga" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_gta_emitida_pga" foreignKey="rr_meio_transp_gta_emitida" implied="false" onDeleteCascade="false" table="tb_gta_emitida_pga"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="gta_emitida" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_gta_emitida_meio_transporte" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_meio_transporte_mapa" nullable="true" remarks="" size="2" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_meio_transporte" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_meio_transporte" foreignKey="fk_tb_meio_transp_gta_emitida_pga_meio" implied="false" onDeleteCascade="false" table="tb_meio_transporte"/>
+         </column>
+         <primaryKey column="id_meio_transp_gta_emitida_pga" sequenceNumberInPK="1"/>
+         <index name="pk_meio_transp_gta_emitida_pga" unique="true">
+            <column ascending="true" name="id_meio_transp_gta_emitida_pga"/>
+         </index>
+      </table>
+      <table name="tb_noventena_gta_emitida_pga" remarks="" schema="consulta" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('consulta.sq_noventena_gta_emitida_pga'::regclass)" digits="0" id="0" name="id_noventena_gta_emitida_pga" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_gta_emitida_pga" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_gta_emitida_pga" foreignKey="fk_tb_noventena_gta_emitida_pga_gta_emitida" implied="false" onDeleteCascade="false" table="tb_gta_emitida_pga"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="area_noventena" nullable="true" remarks="" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="dt_noventena" nullable="true" remarks="" size="13" type="date"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_gtaemitida_data_noventena" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_protocolo_gta_emitida" nullable="true" remarks="" size="20" type="varchar"/>
+         <primaryKey column="id_noventena_gta_emitida_pga" sequenceNumberInPK="1"/>
+         <index name="pk_caracteristica_produto" unique="true">
+            <column ascending="true" name="id_noventena_gta_emitida_pga"/>
+         </index>
+      </table>
+   </tables>
+</database>

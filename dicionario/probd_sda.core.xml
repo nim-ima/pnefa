@@ -1,0 +1,1582 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<database name="probd_sda" schema="core" type="PostgreSQL - 9.5.3">
+   <tables>
+      <table name="tb_agrupamento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_agrupamento'::regclass)" digits="0" id="0" name="id_agrupamento" nullable="false" remarks="" size="10" type="id">
+            <child column="id_agrupamento" foreignKey="tb_evento_agrupamento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_evento_agrupamento"/>
+            <child column="id_agrupamento" foreignKey="tb_tarefa_evento_agrupamento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento_agrupamento"/>
+            <child column="id_agrupamento" foreignKey="tb_tarefa_transicao_evento_agrupamen_id_agrupamento_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_transicao_evento_agrupamento"/>
+            <child column="id_agrupamento" foreignKey="tb_tipo_processo_documento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_processo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_agrupamento" nullable="false" remarks="" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_ativo" nullable="false" remarks="" size="5" type="ativo"/>
+         <primaryKey column="id_agrupamento" sequenceNumberInPK="1"/>
+         <index name="tb_agrupamento_pkey" unique="true">
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+         <index name="idx_tb_agrupamento1" unique="true"/>
+      </table>
+      <table name="tb_ajuda" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_ajuda'::regclass)" digits="0" id="0" name="id_ajuda" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="6" id="1" name="dt_registro" nullable="false" remarks="" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_texto" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_pagina" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_pagina" foreignKey="tb_ajuda_id_pagina_fk" implied="false" onDeleteCascade="false" table="tb_pagina"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_usuario" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_ajuda_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_ajuda" sequenceNumberInPK="1"/>
+         <index name="tb_ajuda_pkey" unique="true">
+            <column ascending="true" name="id_ajuda"/>
+         </index>
+         <index name="idx_tb_ajuda_01" unique="false">
+            <column ascending="true" name="id_pagina"/>
+         </index>
+         <index name="idx_tb_ajuda_02" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+      </table>
+      <table name="tb_assunto" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_assunto'::regclass)" digits="0" id="0" name="id_assunto" nullable="false" remarks="Identificador do assunto" size="10" type="id">
+            <child column="id_assunto_pai" foreignKey="tb_assunto_id_assunto_pai_fkey" implied="false" onDeleteCascade="false" table="tb_assunto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_assunto" nullable="true" remarks="Código do assunto" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_assunto" nullable="false" remarks="Descrição do assunto" size="154" type="varchar150"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_assunto_pai" nullable="true" remarks="Identificador do assunto pai" size="10" type="id">
+            <parent column="id_assunto" foreignKey="tb_assunto_id_assunto_pai_fkey" implied="false" onDeleteCascade="false" table="tb_assunto"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_fluxo" nullable="true" remarks="Identificador do fluxo" size="10" type="id">
+            <parent column="id_fluxo" foreignKey="tb_assunto_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="ds_caminho_completo" nullable="true" remarks="Campo para armazenar o caminho dos id's concatenados por '/' de todos os pais na árvore do registro." size="2147483647" type="text"/>
+         <primaryKey column="id_assunto" sequenceNumberInPK="1"/>
+         <index name="tb_tua_pkey" unique="true">
+            <column ascending="true" name="id_assunto"/>
+         </index>
+         <index name="idx_tb_tua1" unique="false">
+            <column ascending="true" name="id_assunto_pai"/>
+         </index>
+         <index name="tb_assunto_ds_assunto_unq" unique="true"/>
+      </table>
+      <table name="tb_bloqueio_usuario" remarks="Tabela referente ao armazenamento do bloqueio de acesso ao sistema, por usuários" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_bloqueio_usuario'::regclass)" digits="0" id="0" name="id_bloqueio_usuario" nullable="false" remarks="Identificador do bloqueio de usuário" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario" nullable="false" remarks="Identificador do usuário" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_bloqueio_usuario_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="2" name="dt_bloqueio" nullable="false" remarks="Data do bloqueio do usuário" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_previsao_desbloqueio" nullable="false" remarks="Data de previsão do desbloqueio de usuário" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_motivo_bloqueio" nullable="false" remarks="Descrição do motivo do bloqueio de usuário" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="6" id="5" name="dt_desbloqueio" nullable="true" remarks="Data de desbloqueio do usuário" size="29" type="data_hora"/>
+         <primaryKey column="id_bloqueio_usuario" sequenceNumberInPK="1"/>
+         <index name="tb_bloqueio_usuario_pkey" unique="true">
+            <column ascending="true" name="id_bloqueio_usuario"/>
+         </index>
+         <index name="idx_tb_bloqueio_usuario1" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+      </table>
+      <table name="tb_caixa" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_caixa'::regclass)" digits="0" id="0" name="id_caixa" nullable="false" remarks="" size="10" type="id">
+            <child column="id_caixa" foreignKey="tb_processo_id_caixa_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+            <child column="id_caixa" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="vs_situacao_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_caixa" nullable="false" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_caixa" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_tarefa" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_caixa_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_tarefa_anterior" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_caixa_id_tarefa_anterior_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="5" name="in_sistema" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_caixa" sequenceNumberInPK="1"/>
+         <index name="tb_caixa_pkey" unique="true">
+            <column ascending="true" name="id_caixa"/>
+         </index>
+         <index name="idx_tb_caixa1" unique="false">
+            <column ascending="true" name="id_tarefa"/>
+         </index>
+         <index name="idx_tb_caixa2" unique="false">
+            <column ascending="true" name="id_tarefa_anterior"/>
+         </index>
+      </table>
+      <table name="tb_cep" remarks="Tabela referente ao armazenamento dos Códigos de Endereçamento Postal da Empresa Brasileira de Correios e Telégrafos" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_cep'::regclass)" digits="0" id="0" name="id_cep" nullable="false" remarks="Identificador do CEP" size="10" type="id">
+            <child column="id_cep" foreignKey="tb_endereco_id_cep_fkey" implied="false" onDeleteCascade="false" table="tb_endereco"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_cep" nullable="false" remarks="Número do CEP" size="13" type="cep"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_logradouro" nullable="true" remarks="Nome do logradouro do CEP" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_bairro" nullable="true" remarks="Nome do bairro do CEP" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_complemento" nullable="true" remarks="Descrição do complemento do CEP" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="5" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="6" name="id_municipio" nullable="false" remarks="Identificador do município" size="10" type="id">
+            <parent column="id_municipio" foreignKey="tb_cep_id_municipio_fkey" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+         </column>
+         <primaryKey column="id_cep" sequenceNumberInPK="1"/>
+         <index name="tb_cep_pkey" unique="true">
+            <column ascending="true" name="id_cep"/>
+         </index>
+         <index name="tb_cep_id_municipio_idx" unique="false">
+            <column ascending="true" name="id_municipio"/>
+         </index>
+         <index name="tb_cep_nr_cep_idx" unique="false">
+            <column ascending="true" name="nr_cep"/>
+         </index>
+      </table>
+      <table name="tb_controle_login_sem_assinatura" remarks="Tabela referente ao armazenamento do histÃ³rico de permissÃµes para o usuÃ¡rio acessar o sistema sem certificado digital" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_controle_login_sem_assinatura'::regclass)" digits="0" id="0" name="id_controle_login_sem_assinatura" nullable="false" remarks="Identificador do HistÃ³rico" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario" nullable="false" remarks="Identificador do usuÃ¡rio" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="tb_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="qt_dias" nullable="false" remarks="Quantidade de dias para regularizaÃ§Ã£o do acesso do usuÃ¡rio" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_cadastro" nullable="false" remarks="Data de cadastro do acesso sem login" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="4" name="in_ativo" nullable="false" remarks="Guarda o status do acesso" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_usuario_cadastro" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="tb_usuario_cadastro_pkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_controle_login_sem_assinatura" sequenceNumberInPK="1"/>
+         <index name="tb_tb_controle_login_sem_assinatura_pkey" unique="true">
+            <column ascending="true" name="id_controle_login_sem_assinatura"/>
+         </index>
+         <index name="controleloginsemassinatura_idusuario_idx" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="controleloginsemassinatura_idusuariocadastro_idx" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+      </table>
+      <table name="tb_destinatario_mensagem" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_destinatario_mensagem'::regclass)" digits="0" id="0" name="id_destinatario_mensagem" nullable="false" remarks="" size="10" type="serial"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_mensagem" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_mensagem" foreignKey="fk_destinatario_mensagem_mensagem" implied="false" onDeleteCascade="false" table="tb_mensagem"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_usuario_destino" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_destinatario_usuario" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="3" name="dt_visualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="4" name="fl_visualizacao" nullable="true" remarks="S - Lido N - Nao lido" size="1" type="bpchar"/>
+         <primaryKey column="id_destinatario_mensagem" sequenceNumberInPK="1"/>
+         <index name="pk_destinatario_mensagem" unique="true">
+            <column ascending="true" name="id_destinatario_mensagem"/>
+         </index>
+      </table>
+      <table name="tb_endereco" remarks="Tabela referente ao armazenamento dos endereços dos usuários" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_endereco'::regclass)" digits="0" id="0" name="id_endereco" nullable="false" remarks="Identificador do endereço" size="10" type="id">
+            <child column="id_endereco_sede" foreignKey="rr_certificadora_sisbov_end" implied="false" onDeleteCascade="false" table="tb_certificadora_sisbov"/>
+            <child column="id_endereco_corresp" foreignKey="rr_fabricante_agro_end_corresp" implied="false" onDeleteCascade="false" table="tb_fabricante_agrotoxico"/>
+            <child column="id_endereco" foreignKey="rr_instituicao_ensino_pesquisa_endereco" implied="false" onDeleteCascade="false" table="tb_instituicao_ensino_pesquisa"/>
+            <child column="id_endereco" foreignKey="rr_laboratorio_endereco" implied="false" onDeleteCascade="false" table="tb_laboratorio"/>
+            <child column="id_endereco" foreignKey="fk_local_hematofago_endereco" implied="false" onDeleteCascade="false" table="tb_local_hematofago"/>
+            <child column="id_endereco" foreignKey="tb_local_realizacao_exame_endereco" implied="false" onDeleteCascade="false" table="tb_local_realizacao_exame"/>
+            <child column="id_endereco" foreignKey="tb_localizacao_id_endereco_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+            <child column="id_endereco" foreignKey="rr_pessoa_endereco" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+            <child column="id_endereco" foreignKey="rr_revendedora_insumos_endereco" implied="false" onDeleteCascade="false" table="tb_revendedora_insumos"/>
+            <child column="id_endereco_armazenamento" foreignKey="rr_unidade_endereco_arm" implied="false" onDeleteCascade="false" table="tb_unidade_consolidacao"/>
+            <child column="id_endereco_comercial" foreignKey="rr_unidade_endereco_com" implied="false" onDeleteCascade="false" table="tb_unidade_consolidacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nm_logradouro" nullable="true" remarks="Nome do logradouro do endereço" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_endereco" nullable="true" remarks="Número do endereço" size="19" type="varchar15"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_complemento" nullable="true" remarks="Descrição do complemento do endereçp" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_bairro" nullable="true" remarks="Nome do bairro do endereço" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="5" name="nm_cidade" nullable="true" remarks="Nome da Cidade do Endereço" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="6" name="cd_uf" nullable="true" remarks="Código da UF" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="in_correspondencia" nullable="true" remarks="Indicador se o endereço é de correspondência" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_usuario" nullable="true" remarks="Identificador do usuário" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_endereco_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="9" name="id_cep" nullable="false" remarks="Identificador do CEP" size="10" type="id">
+            <parent column="id_cep" foreignKey="tb_endereco_id_cep_fkey" implied="false" onDeleteCascade="false" table="tb_cep"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="10" name="dt_alteracao_endereco" nullable="true" remarks="Data de alteração do endereço" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="11" name="id_usuario_cadastrador" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_endereco_id_usuario_cadastrador_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_endereco" sequenceNumberInPK="1"/>
+         <index name="pk_id_usuario" unique="true">
+            <column ascending="true" name="id_endereco"/>
+         </index>
+         <index name="idx_tb_endereco3" unique="false">
+            <column ascending="true" name="id_cep"/>
+         </index>
+         <index name="idx_tb_endereco4" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_endereco5" unique="false">
+            <column ascending="true" name="id_usuario_cadastrador"/>
+         </index>
+      </table>
+      <table name="tb_estado" remarks="Tabela referente aos estados do Brasil" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_estado'::regclass)" digits="0" id="0" name="id_estado" nullable="false" remarks="Identificador do Estado" size="10" type="id">
+            <child column="id_estado" foreignKey="rr_class_sanitaria_estado" implied="false" onDeleteCascade="false" table="tb_classificacao_sanitaria_uf"/>
+            <child column="id_estado" foreignKey="tb_municipio_id_estado_fkey" implied="false" onDeleteCascade="false" table="tb_municipio"/>
+            <child column="id_estado" foreignKey="rr_nota_fiscal_estado" implied="false" onDeleteCascade="false" table="tb_nota_fiscal"/>
+            <child column="id_estado" foreignKey="rr_profissional_animal_estado" implied="false" onDeleteCascade="false" table="tb_profissional_animal"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_estado" nullable="false" remarks="Código do estado" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_estado" nullable="false" remarks="Descrição do estado" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_estado_ibge" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="qt_dias_validade_ptv" nullable="false" remarks="Valor do Máximo de Dias para a Validade da PTV" size="10" type="int4"/>
+         <primaryKey column="id_estado" sequenceNumberInPK="1"/>
+         <index name="tb_estado_pkey" unique="true">
+            <column ascending="true" name="id_estado"/>
+         </index>
+      </table>
+      <table name="tb_estatistica" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_estatistica'::regclass)" digits="0" id="0" name="id_estatistica" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_task" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_node" nullable="true" remarks="" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_inicio" nullable="true" remarks="" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_fim" nullable="true" remarks="" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_processo" nullable="false" remarks="Identificador do processo" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_estatistica_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="nr_duracao" nullable="true" remarks="" size="10" type="inteiro"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_fluxo" nullable="true" remarks="" size="154" type="varchar150"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_fluxo" nullable="true" remarks="Identificador do fluxo" size="10" type="id">
+            <parent column="id_fluxo" foreignKey="tb_estatistica_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="9" name="id_localizacao" nullable="true" remarks="Identificador da localização" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_estatistica_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <primaryKey column="id_estatistica" sequenceNumberInPK="1"/>
+         <index name="tb_estatistica_pkey" unique="true">
+            <column ascending="true" name="id_estatistica"/>
+         </index>
+         <index name="estatistica_idfluxo_idx" unique="false">
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+         <index name="estatistica_idlocalizacao_idx" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+         <index name="idx_tb_estatistica1" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+      </table>
+      <table name="tb_evento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_evento'::regclass)" digits="0" id="0" name="id_evento" nullable="false" remarks="" size="10" type="id">
+            <child column="id_evento_superior" foreignKey="tb_evento_id_evento_superior_fkey" implied="false" onDeleteCascade="false" table="tb_evento"/>
+            <child column="id_evento" foreignKey="tb_evento_agrupamento_id_evento_fkey" implied="false" onDeleteCascade="false" table="tb_evento_agrupamento"/>
+            <child column="id_evento" foreignKey="tb_processo_evento_id_evento_fkey" implied="false" onDeleteCascade="false" table="tb_processo_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_evento" nullable="false" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_observacao" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_evento_superior" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_evento" foreignKey="tb_evento_id_evento_superior_fkey" implied="false" onDeleteCascade="false" table="tb_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="in_ativo" nullable="false" remarks="" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_status" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_status" foreignKey="tb_evento_id_status_fkey" implied="false" onDeleteCascade="false" table="tb_status"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="ds_caminho_completo" nullable="false" remarks="Campo para armazenar o caminho dos ids concatenados por / de todos os pais na árvore do registro." size="2147483647" type="text"/>
+         <primaryKey column="id_evento" sequenceNumberInPK="1"/>
+         <index name="tb_evento_pkey" unique="true">
+            <column ascending="true" name="id_evento"/>
+         </index>
+         <index name="idx_tb_evento1" unique="false">
+            <column ascending="true" name="id_status"/>
+         </index>
+         <index name="idx_tb_evento_id_evento_superior" unique="false">
+            <column ascending="true" name="id_evento_superior"/>
+         </index>
+         <index name="tb_evento_ds_caminho_completo_key" unique="true">
+            <column ascending="true" name="ds_caminho_completo"/>
+         </index>
+      </table>
+      <table name="tb_evento_agrupamento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_evento_agrupamento'::regclass)" digits="0" id="0" name="id_evento_agrupamento" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_evento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_evento" foreignKey="tb_evento_agrupamento_id_evento_fkey" implied="false" onDeleteCascade="false" table="tb_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_agrupamento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_agrupamento" foreignKey="tb_evento_agrupamento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_agrupamento"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="3" name="in_multiplo" nullable="false" remarks="" size="5" type="boleano"/>
+         <primaryKey column="id_evento_agrupamento" sequenceNumberInPK="1"/>
+         <index name="tb_evento_agrupamento_pkey" unique="true">
+            <column ascending="true" name="id_evento_agrupamento"/>
+         </index>
+         <index name="idx_tb_evento_agrupamento2" unique="false">
+            <column ascending="true" name="id_evento"/>
+         </index>
+         <index name="idx_tb_evento_agrupamento3" unique="false">
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+         <index name="tb_evento_agrupamento_unq" unique="true">
+            <column ascending="true" name="id_evento"/>
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+      </table>
+      <table name="tb_fluxo" remarks="Tabela referente aos fluxos que pertencem ao sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_fluxo'::regclass)" digits="0" id="0" name="id_fluxo" nullable="false" remarks="Identificador do fluxo" size="10" type="id">
+            <child column="id_fluxo" foreignKey="tb_assunto_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_assunto"/>
+            <child column="id_fluxo" foreignKey="tb_estatistica_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_estatistica"/>
+            <child column="id_fluxo" foreignKey="tb_processo_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+            <child column="id_fluxo" foreignKey="tb_tarefa_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+            <child column="id_fluxo" foreignKey="tb_variavel_fluxo_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_variavel_fluxo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="cd_fluxo" nullable="true" remarks="Código do fluxo" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_fluxo" nullable="false" remarks="Descrição do fluxo" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="4" name="qt_prazo" nullable="true" remarks="Quantidade de prazo para o fluxo" size="10" type="inteiro"/>
+         <column autoUpdated="false" digits="0" id="5" name="in_publicado" nullable="false" remarks="Enquanto o assunto não for publicado, o fluxo poderá sofrer alterações" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_inicio_publicacao" nullable="true" remarks="Inicio da publicação dos assuntos temporários. Ex.: o assunto de solicitação de uma férias no período de fim de ano" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_fim_publicacao" nullable="true" remarks="Inicio da publicação dos assuntos temporários. Ex.: o assunto de solicitação de uma férias no período de fim de ano" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="8" name="id_usuario_publicacao" nullable="true" remarks="Indica quem foi o usuário que publicou o assunto" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_fluxo_id_usuario_publicacao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="9" name="ds_xml" nullable="true" remarks="Descrição do arquivo XML a ser utilizado no fluxo" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="6" id="10" name="dt_ultima_publicacao" nullable="true" remarks="" size="29" type="data_hora"/>
+         <primaryKey column="id_fluxo" sequenceNumberInPK="1"/>
+         <index name="sys_c005738" unique="true">
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+         <index name="idx_tb_assunto4" unique="false">
+            <column ascending="true" name="id_usuario_publicacao"/>
+         </index>
+         <index name="tb_fluxo_ds_fluxo_unq" unique="true"/>
+      </table>
+      <table name="tb_grupo_modelo_documento" remarks="Tabela referente ao grupo de modelos de documentos" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_grupo_modelo_documento'::regclass)" digits="0" id="0" name="id_grupo_modelo_documento" nullable="false" remarks="Identificador do grupo de modelo de documento" size="10" type="id">
+            <child column="id_grupo_modelo_documento" foreignKey="tb_item_tipo_documento_id_grupo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_item_tipo_documento"/>
+            <child column="id_grupo_modelo_documento" foreignKey="tb_tipo_modelo_documento_id_grupo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_grupo_modelo_documento" nullable="false" remarks="Descrição do grupo de modelo de documento" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <primaryKey column="id_grupo_modelo_documento" sequenceNumberInPK="1"/>
+         <index name="tb_grupo_modelo_documento_pkey" unique="true">
+            <column ascending="true" name="id_grupo_modelo_documento"/>
+         </index>
+      </table>
+      <table name="tb_historico_ajuda" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_historico_ajuda'::regclass)" digits="0" id="0" name="id_historico_ajuda" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="6" id="1" name="dt_registro" nullable="false" remarks="" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_texto" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_pagina" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_pagina" foreignKey="tb_historico_ajuda_id_pagina_fk" implied="false" onDeleteCascade="false" table="tb_pagina"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_usuario" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_historico_ajuda_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <primaryKey column="id_historico_ajuda" sequenceNumberInPK="1"/>
+         <index name="tb_historico_ajuda_pkey" unique="true">
+            <column ascending="true" name="id_historico_ajuda"/>
+         </index>
+         <index name="idx_tb_historico_ajuda_01" unique="false">
+            <column ascending="true" name="id_pagina"/>
+         </index>
+         <index name="idx_tb_historico_ajuda_02" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+      </table>
+      <table name="tb_item_tipo_documento" remarks="Tabela referente a descrição de um item do documento" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_item_tipo_documento'::regclass)" digits="0" id="0" name="id_item_tipo_documento" nullable="false" remarks="Identificador do item de modelo" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_grupo_modelo_documento" nullable="false" remarks="Identificador do Grupo de modelo de documento" size="10" type="id">
+            <parent column="id_grupo_modelo_documento" foreignKey="tb_item_tipo_documento_id_grupo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_grupo_modelo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_localizacao" nullable="true" remarks="Identificador da localização" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_item_tipo_documento_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <primaryKey column="id_item_tipo_documento" sequenceNumberInPK="1"/>
+         <index name="tb_item_tipo_documento_pkey" unique="true">
+            <column ascending="true" name="id_item_tipo_documento"/>
+         </index>
+         <index name="idx_tb_item_tipo_documento1" unique="false">
+            <column ascending="true" name="id_grupo_modelo_documento"/>
+         </index>
+         <index name="idx_tb_item_tipo_documento3" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+      </table>
+      <table name="tb_jbpm_variavel_label" remarks="Contém os labels das variáveis dos fluxos jBPM" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_jbpm_variavel_label'::regclass)" digits="0" id="0" name="id_jbpm_variavel_label" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_variavel" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_label_variavel" nullable="true" remarks="" size="104" type="varchar100"/>
+         <primaryKey column="id_jbpm_variavel_label" sequenceNumberInPK="1"/>
+         <index name="pk_jbpm_variavel_label" unique="true">
+            <column ascending="true" name="id_jbpm_variavel_label"/>
+         </index>
+      </table>
+      <table name="tb_lista_email" remarks="Lista de e-mails que serão enviados para cada nó do fluxo do sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_lista_email'::regclass)" digits="0" id="0" name="id_lista_email" nullable="false" remarks="Identificador da tabela tb_lista_email." size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_localizacao" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_lista_email_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_papel" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_lista_email_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_grupo_email" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_estrutura" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_lista_email_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <primaryKey column="id_lista_email" sequenceNumberInPK="1"/>
+         <index name="tb_lista_email_pkey" unique="true">
+            <column ascending="true" name="id_lista_email"/>
+         </index>
+         <index name="idx_tb_lista_email1" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+         <index name="idx_tb_lista_email2" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="idx_tb_lista_email_id_estrutura" unique="false">
+            <column ascending="true" name="id_estrutura"/>
+         </index>
+      </table>
+      <table name="tb_localizacao" remarks="Tabelar referente a localização" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_localizacao'::regclass)" digits="0" id="0" name="id_localizacao" nullable="false" remarks="Identificador da localização" size="10" type="id">
+            <child column="id_localizacao_usuario_finalizacao" foreignKey="rr_atual_cad_prod_local_usuario" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor"/>
+            <child column="id_localizacao_usuario_conclusao" foreignKey="rr_atual_cad_prod_nucleo_local_usuario" implied="false" onDeleteCascade="false" table="tb_atualizacao_cadastral_produtor_nucleo"/>
+            <child column="id_localizacao_usuario" foreignKey="rr_doacao_partilha_vacina_localizacao" implied="false" onDeleteCascade="false" table="tb_doacao_partilha_vacina"/>
+            <child column="id_localizacao" foreignKey="tb_estatistica_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_estatistica"/>
+            <child column="id_localizacao" foreignKey="rr_tb_fabricante_agrotoxico_localizacao" implied="false" onDeleteCascade="false" table="tb_fabricante_agrotoxico"/>
+            <child column="id_localizacao" foreignKey="rr_localizacao_alteracao_situacao_gta" implied="false" onDeleteCascade="false" table="tb_gta_alteracao_situacao"/>
+            <child column="id_localizacao" foreignKey="rr_localizacao_impressao_segunda_via_gta" implied="false" onDeleteCascade="false" table="tb_gta_impressao_segunda_via"/>
+            <child column="id_localizacao" foreignKey="tb_item_tipo_documento_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_item_tipo_documento"/>
+            <child column="id_estrutura" foreignKey="tb_lista_email_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_lista_email"/>
+            <child column="id_localizacao" foreignKey="tb_lista_email_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_lista_email"/>
+            <child column="id_estrutura" foreignKey="tb_localizacao_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+            <child column="id_localizacao_pai" foreignKey="tb_localizacao_id_localizacao_pai_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+            <child column="id_localizacao" foreignKey="tb_processo_documento_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_localizacao" foreignKey="tb_processo_localizacao_ibpm_id_localizacao_fk" implied="false" onDeleteCascade="false" table="tb_processo_localizacao_ibpm"/>
+            <child column="id_localizacao" foreignKey="rr_revendedora_insu_localizacao" implied="false" onDeleteCascade="false" table="tb_revendedora_insumos"/>
+            <child column="id_localizacao" foreignKey="rr_uad_localizacao" implied="false" onDeleteCascade="false" table="tb_uad"/>
+            <child column="id_estrutura" foreignKey="tb_usuario_localizacao_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_localizacao"/>
+            <child column="id_localizacao" foreignKey="tb_usuario_localizacao_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_localizacao" nullable="false" remarks="Descrição da localização" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_endereco" nullable="true" remarks="Identificador do endereço" size="10" type="id">
+            <parent column="id_endereco" foreignKey="tb_localizacao_id_endereco_fkey" implied="false" onDeleteCascade="false" table="tb_endereco"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_localizacao_pai" nullable="true" remarks="Identificador da localização pai" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_localizacao_id_localizacao_pai_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_estrutura" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_localizacao_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="6" name="in_estrutura" nullable="false" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="7" name="tp_localizacao" nullable="true" remarks="Tipos de localização: U: UAD | R: Revendedora de Vacinas" size="1" type="bpchar"/>
+         <primaryKey column="id_localizacao" sequenceNumberInPK="1"/>
+         <index name="tb_localizacao_pkey" unique="true">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+         <index name="idx_tb_localizacao2" unique="false">
+            <column ascending="true" name="id_endereco"/>
+         </index>
+         <index name="idx_tb_localizacao3" unique="false">
+            <column ascending="true" name="id_estrutura"/>
+         </index>
+         <index name="localizacao_idlocpai_idx" unique="false">
+            <column ascending="true" name="id_localizacao_pai"/>
+         </index>
+         <index name="tb_localizacao_ds_localizacao_unq" unique="true">
+            <column ascending="true" name="tp_localizacao"/>
+         </index>
+      </table>
+      <table name="tb_locks" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="cd_lock" nullable="false" remarks="" size="50" type="varchar"/>
+         <primaryKey column="cd_lock" sequenceNumberInPK="1"/>
+         <index name="tb_locks_pkey" unique="true">
+            <column ascending="true" name="cd_lock"/>
+         </index>
+      </table>
+      <table name="tb_log" remarks="Tabela referente ao armazenamento de Logs do sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_log'::regclass)" digits="0" id="0" name="id_log" nullable="false" remarks="Identificador do log" size="10" type="id">
+            <child column="id_log" foreignKey="tb_log_detalhe_id_log_fkey" implied="false" onDeleteCascade="false" table="tb_log_detalhe"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario" nullable="true" remarks="Identificador do usuáiro" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_log_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_pagina" nullable="true" remarks="Identificador da página no log" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_ip" nullable="false" remarks="Descrição do ip do log" size="19" type="varchar15"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_entidade" nullable="false" remarks="Descrição da entidade no log" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_id_entidade" nullable="false" remarks="Identificador da entidade no log" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="tp_operacao" nullable="false" remarks="Tipo da operação no log" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="7" name="dt_log" nullable="true" remarks="Data do log" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_package" nullable="true" remarks="Descrição do pacote no log" size="154" type="varchar150"/>
+         <primaryKey column="id_log" sequenceNumberInPK="1"/>
+         <index name="pk_tb_log" unique="true">
+            <column ascending="true" name="id_log"/>
+         </index>
+         <index name="idx_log_user" unique="false">
+            <column ascending="true" name="ds_entidade"/>
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_log" unique="false">
+            <column ascending="true" name="ds_ip"/>
+         </index>
+         <index name="idx_tb_log2" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_log3" unique="false">
+            <column ascending="true" name="dt_log"/>
+         </index>
+         <index name="idx_tb_log4" unique="false"/>
+         <index name="idx_tb_log6" unique="false">
+            <column ascending="true" name="ds_id_entidade"/>
+         </index>
+      </table>
+      <table name="tb_log_detalhe" remarks="Tabela referente ao armazenamento de Logs do sistema de forma detalhada" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_log_detalhe'::regclass)" digits="0" id="0" name="id_log_detalhe" nullable="false" remarks="Identificador do detalhe do log" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_log" nullable="false" remarks="Identificador do log" size="10" type="id">
+            <parent column="id_log" foreignKey="tb_log_detalhe_id_log_fkey" implied="false" onDeleteCascade="false" table="tb_log"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="nm_atributo" nullable="true" remarks="Nome do atributo no detalhe do log" size="150" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_valor_anterior" nullable="true" remarks="Descrição do valor anterior" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_valor_atual" nullable="true" remarks="Descrição do valor atual" size="2147483647" type="text"/>
+         <primaryKey column="id_log_detalhe" sequenceNumberInPK="1"/>
+         <index name="pk_tb_log_detalhe" unique="true">
+            <column ascending="true" name="id_log_detalhe"/>
+         </index>
+         <index name="idx_tb_log_detalhe" unique="false">
+            <column ascending="true" name="id_log"/>
+         </index>
+      </table>
+      <table name="tb_mensagem" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_mensagem'::regclass)" digits="0" id="0" name="id_mensagem" nullable="false" remarks="" size="10" type="serial">
+            <child column="id_mensagem" foreignKey="fk_destinatario_mensagem_mensagem" implied="false" onDeleteCascade="false" table="tb_destinatario_mensagem"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario_remetente" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_mensagem_usuario_remetente" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_assunto" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="3" name="dt_emissao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_referencia" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_mensagem" nullable="true" remarks="" size="2147483647" type="text"/>
+         <primaryKey column="id_mensagem" sequenceNumberInPK="1"/>
+         <index name="pk_mensagem" unique="true">
+            <column ascending="true" name="id_mensagem"/>
+         </index>
+      </table>
+      <table name="tb_modelo_documento" remarks="Tabela referente a modelos de documentos a serem utilizados no sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_modelo_documento'::regclass)" digits="0" id="0" name="id_modelo_documento" nullable="false" remarks="Identificador modelo de documento" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="ds_titulo_modelo_documento" nullable="false" remarks="Descrição do título de modelo do documento" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_modelo_documento" nullable="false" remarks="Descrição do modelo de documento" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_tipo_modelo_documento" nullable="false" remarks="Identificador do tipo de modelo de documento" size="10" type="id">
+            <parent column="id_tipo_modelo_documento" foreignKey="tb_modelo_documento_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento"/>
+         </column>
+         <primaryKey column="id_modelo_documento" sequenceNumberInPK="1"/>
+         <index name="sys_c005794" unique="true">
+            <column ascending="true" name="id_modelo_documento"/>
+         </index>
+         <index name="idx_tb_modelo_documento1" unique="false">
+            <column ascending="true" name="id_tipo_modelo_documento"/>
+         </index>
+      </table>
+      <table name="tb_municipio" remarks="Tabela referente a municípios dos estados brasileiros" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_municipio'::regclass)" digits="0" id="0" name="id_municipio" nullable="false" remarks="Identificador de município" size="10" type="id">
+            <child column="id_municipio" foreignKey="rr_ata_municipio" implied="false" onDeleteCascade="false" table="tb_ata"/>
+            <child column="id_municipio" foreignKey="tb_municipio_tb_auto_infracao" implied="false" onDeleteCascade="false" table="tb_auto_infracao"/>
+            <child column="id_municipio" foreignKey="rr_infrator_municipio" implied="false" onDeleteCascade="false" table="tb_auto_infracao_infrator"/>
+            <child column="id_municipio_origem" foreignKey="rr_cara_reg_municipio_origem" implied="false" onDeleteCascade="false" table="tb_carga_gta_oe_registro"/>
+            <child column="id_municipio" foreignKey="tb_cep_id_municipio_fkey" implied="false" onDeleteCascade="false" table="tb_cep"/>
+            <child column="id_municipio_laboratorio" foreignKey="rr_cfo_municipio_lab" implied="false" onDeleteCascade="false" table="tb_cfo"/>
+            <child column="id_municipio" foreignKey="rr_cfoc_municipio" implied="false" onDeleteCascade="false" table="tb_cfoc"/>
+            <child column="id_municipio_laboratorio" foreignKey="rr_cfoc_municipio_lab" implied="false" onDeleteCascade="false" table="tb_cfoc"/>
+            <child column="id_municipio" foreignKey="rr_class_sanitaria_municipio" implied="false" onDeleteCascade="false" table="tb_classificacao_sanitaria_mu"/>
+            <child column="id_municipio" foreignKey="rr_contribuinte_municipio" implied="false" onDeleteCascade="false" table="tb_contribuinte"/>
+            <child column="id_municipio_emissor" foreignKey="rr_dae_municipio" implied="false" onDeleteCascade="false" table="tb_dae"/>
+            <child column="id_municipio" foreignKey="rr_div_municipal_municipio" implied="false" onDeleteCascade="false" table="tb_divisao_municipal"/>
+            <child column="id_municipio_destino" foreignKey="rr_gta_municipio_destino" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_municipio_origem" foreignKey="rr_gta_municipio_origem" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_municipio_destino" foreignKey="fk_tb_gta_emitida_municipio_destino" implied="false" onDeleteCascade="false" table="tb_gta_emitida_pga"/>
+            <child column="id_cidade_origem" foreignKey="rr_gta_origem_oe_municipio_origem" implied="false" onDeleteCascade="false" table="tb_gta_origem_outro_estado"/>
+            <child column="id_municipio_destino" foreignKey="rr_gta_origem_oe_municipio" implied="false" onDeleteCascade="false" table="tb_gta_origem_outro_estado"/>
+            <child column="id_municipio" foreignKey="rr_gta_municipio" implied="false" onDeleteCascade="false" table="tb_gta_outro_estado"/>
+            <child column="id_municipio_produtor_oe" foreignKey="rr_insumo_exame_prod_municipio" implied="false" onDeleteCascade="false" table="tb_insumo_exame"/>
+            <child column="id_municipio" foreignKey="rr_local_oe_municipio" implied="false" onDeleteCascade="false" table="tb_local_outro_estado"/>
+            <child column="id_municipio" foreignKey="rr_municipio_uad_municipio" implied="false" onDeleteCascade="false" table="tb_municipio_uad"/>
+            <child column="id_municipio_produtor_oe" foreignKey="fk_nf_agro_municipio" implied="false" onDeleteCascade="false" table="tb_nota_fiscal_agrotoxico_produtor_oe"/>
+            <child column="id_municipio" foreignKey="rr_tb_pessoa_municipio" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+            <child column="id_municipio" foreignKey="rr_prod_municipio" implied="false" onDeleteCascade="false" table="tb_produtor_outro_estado"/>
+            <child column="id_municipio" foreignKey="rr_prof_hab_mun" implied="false" onDeleteCascade="false" table="tb_prof_municipio_habilitado"/>
+            <child column="id_municipio" foreignKey="rr_prof_atuacao_municipio" implied="false" onDeleteCascade="false" table="tb_profissional_area_atuacao"/>
+            <child column="id_municipio_destino" foreignKey="rr_ptv_municipio_de" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_municipio_origem" foreignKey="rr_ptv_municipio_or" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_municipio_veiculo" foreignKey="rr_ptv_municipio" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_municipio_produtor" foreignKey="rr_vacina_prod_municipio" implied="false" onDeleteCascade="false" table="tb_vacina"/>
+            <child column="id_municipio" foreignKey="fk_vacinador_pasa_municipio" implied="false" onDeleteCascade="false" table="tb_vacinador_pasa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_estado" nullable="false" remarks="Identificador do estado" size="10" type="id">
+            <parent column="id_estado" foreignKey="tb_municipio_id_estado_fkey" implied="false" onDeleteCascade="false" table="tb_estado"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_municipio" nullable="false" remarks="Descrição do município" size="50" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_municipio" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_municipio_arrecadacao" nullable="true" remarks="Código do município utilizado no envio de dados para a geração do Documento de Arrecadação do Estado" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="6" name="sq_cod_propriedade_revendedora" nullable="true" remarks="" size="15" type="varchar"/>
+         <primaryKey column="id_municipio" sequenceNumberInPK="1"/>
+         <index name="tb_municipio_pkey" unique="true">
+            <column ascending="true" name="id_municipio"/>
+         </index>
+         <index name="idx_tb_municipio_cd_municipio2" unique="false"/>
+         <index name="idx_tb_municipio_id_estado" unique="false">
+            <column ascending="true" name="id_estado"/>
+         </index>
+         <index name="uc_municipio_01" unique="true">
+            <column ascending="true" name="cd_municipio"/>
+         </index>
+      </table>
+      <table name="tb_notificacao" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_notificacao" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario_assinatura" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="fk_notificacao_assinatura" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_id_entidade" nullable="true" remarks="" size="200" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_entidade" nullable="true" remarks="AtributO para receber o nome da entidade principal que gerou a notificacao. Objetivo identificar a demanda" size="50" type="varchar"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_assinatura" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="1" digits="0" id="5" name="st_notificacao" nullable="true" remarks="1: Nao Assinado 2: Assinado 3: Assinado Automaticamente" size="1" type="bpchar"/>
+         <primaryKey column="id_notificacao" sequenceNumberInPK="1"/>
+         <index name="pk_notificacao" unique="true">
+            <column ascending="true" name="id_notificacao"/>
+         </index>
+      </table>
+      <table name="tb_pagina" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_pagina'::regclass)" digits="0" id="0" name="id_pagina" nullable="false" remarks="" size="10" type="id">
+            <child column="id_pagina" foreignKey="tb_ajuda_id_pagina_fk" implied="false" onDeleteCascade="false" table="tb_ajuda"/>
+            <child column="id_pagina" foreignKey="tb_historico_ajuda_id_pagina_fk" implied="false" onDeleteCascade="false" table="tb_historico_ajuda"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_descricao" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_url" nullable="false" remarks="" size="104" type="varchar100"/>
+         <primaryKey column="id_pagina" sequenceNumberInPK="1"/>
+         <index name="tb_pagina_pkey" unique="true">
+            <column ascending="true" name="id_pagina"/>
+         </index>
+      </table>
+      <table name="tb_parametro" remarks="Tabela referente a tabela de parâmetros a serem utilizados no sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_parametro'::regclass)" digits="0" id="0" name="id_parametro" nullable="false" remarks="Identificador do parametro" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_variavel" nullable="false" remarks="Nome da variável" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_variavel" nullable="false" remarks="Descrição da variável" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="3" name="vl_variavel" nullable="false" remarks="Valor da variável" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_atualizacao" nullable="true" remarks="Data da atualização do parametro" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="5" name="in_sistema" nullable="false" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="6" name="id_usuario_modificacao" nullable="true" remarks="Identificador do usuário que modificou o parametro" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_parametro_id_usuario_modificacao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="7" name="in_ativo" nullable="true" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_esquema_tabela_id" nullable="true" remarks="Campo que será utilizado para guardar o esquema, a tabela e o id do paramêtro inserido. Ex: acl.tb_papel.id_papel" size="204" type="varchar200"/>
+         <primaryKey column="id_parametro" sequenceNumberInPK="1"/>
+         <index name="tb_parametro_pkey" unique="true">
+            <column ascending="true" name="id_parametro"/>
+         </index>
+         <index name="idx_tb_parametro2" unique="false">
+            <column ascending="true" name="id_usuario_modificacao"/>
+         </index>
+         <index name="tb_parametro_nm_variavel_unq" unique="true"/>
+      </table>
+      <table name="tb_pesquisa" remarks="Tabela de Armazenamento das Pesquisa de Grids" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_pesquisa'::regclass)" digits="0" id="0" name="id_pesquisa" nullable="false" remarks="Chave Primaria da Tabela Pesquisa" size="10" type="id">
+            <child column="id_pesquisa" foreignKey="tb_pesquisa_campo_id_pesquisa_fkey" implied="false" onDeleteCascade="false" table="tb_pesquisa_campo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_nome" nullable="false" remarks="Nome da Pesquisa(deverá ser ordenado em ordem alfabetica)" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_descricao" nullable="true" remarks="Descrição da pesquisa" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_coluna_ordenacao" nullable="true" remarks="Nome da coluna para ordenação da pesquisa" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="4" name="ds_operador_logico" nullable="false" remarks="Operador lógico and / or a ser usado por essa pesquisa" size="19" type="varchar15"/>
+         <column autoUpdated="false" digits="0" id="5" name="ds_entity_list" nullable="true" remarks="" size="34" type="varchar30"/>
+         <primaryKey column="id_pesquisa" sequenceNumberInPK="1"/>
+         <index name="tb_pesquisa_pkey" unique="true">
+            <column ascending="true" name="id_pesquisa"/>
+         </index>
+      </table>
+      <table name="tb_pesquisa_campo" remarks="Tabela de Armazenamento dos Campos da Pesquisa de Grids" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_pesquisa_campo'::regclass)" digits="0" id="0" name="id_pesquisa_campo" nullable="false" remarks="Chave Primaria da Tabela dos Campos de Pesquisa" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_pesquisa" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_pesquisa" foreignKey="tb_pesquisa_campo_id_pesquisa_fkey" implied="false" onDeleteCascade="false" table="tb_pesquisa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_nome" nullable="false" remarks="Nome do Campo de Pesquisa" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_valor" nullable="true" remarks="Valor do campo" size="204" type="varchar200"/>
+         <primaryKey column="id_pesquisa_campo" sequenceNumberInPK="1"/>
+         <index name="tb_pesquisa_campo_pkey" unique="true">
+            <column ascending="true" name="id_pesquisa_campo"/>
+         </index>
+         <index name="idx_tb_pesquisa_campo_id_pesquisa" unique="false">
+            <column ascending="true" name="id_pesquisa"/>
+         </index>
+      </table>
+      <table name="tb_processo" remarks="Tabela referente a processos a serem manipulados no sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo'::regclass)" digits="0" id="0" name="id_processo" nullable="false" remarks="Identificador do processo" size="10" type="id">
+            <child column="id_processo" foreignKey="tb_estatistica_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_estatistica"/>
+            <child column="id_processo" foreignKey="tb_processo_conexao_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_conexao"/>
+            <child column="id_processo_conexo" foreignKey="tb_processo_conexao_id_processo_conexo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_conexao"/>
+            <child column="id_processo" foreignKey="tb_processo_documento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_processo" foreignKey="tb_processo_evento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_evento"/>
+            <child column="id_processo" foreignKey="tb_processo_jbpm_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_jbpm"/>
+            <child column="id_processo" foreignKey="tb_processo_localizacao_ibpm_id_processo_fk" implied="false" onDeleteCascade="false" table="tb_processo_localizacao_ibpm"/>
+            <child column="id_processo" foreignKey="tb_processo_tarefa_evento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo_tarefa_evento"/>
+            <child column="id_processo" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="vs_situacao_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="nr_processo" nullable="false" remarks="Número do processo" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="2" name="nr_processo_origem" nullable="true" remarks="Número do processo de origem" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_complemento" nullable="true" remarks="Descrição do complemento" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="6" id="4" name="dt_inicio" nullable="false" remarks="Data de início do processo" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_fluxo" nullable="true" remarks="Identificador do fluxo" size="10" type="id">
+            <parent column="id_fluxo" foreignKey="tb_processo_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="id_usuario_bloqueio" nullable="true" remarks="Identificador do boqueio do usuário" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_id_usuario_bloqueio_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="7" name="id_usuario_cadastro_processo" nullable="false" remarks="Identificador do usuário que realizou o cadastro do processo" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_id_usuario_cadastro_processo_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="8" name="id_jbpm" nullable="true" remarks="Identificador do ijpm" size="19" type="int8"/>
+         <column autoUpdated="false" digits="6" id="9" name="dt_fim" nullable="true" remarks="Data término do processo" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="10" name="nr_duracao" nullable="true" remarks="Número da duração do processo" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="11" name="nm_actor_id" nullable="true" remarks="" size="154" type="varchar150"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_caixa" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_caixa" foreignKey="tb_processo_id_caixa_fkey" implied="false" onDeleteCascade="false" table="tb_caixa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="13" name="id_status" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_status" foreignKey="tb_processo_id_status_fkey" implied="false" onDeleteCascade="false" table="tb_status"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="14" name="ds_nome_usuario_cadastro_processo" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_ultima_movimentacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <primaryKey column="id_processo" sequenceNumberInPK="1"/>
+         <index name="sys_c005762" unique="true">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="idx_tb_processo4" unique="false">
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+         <index name="idx_tb_processo5" unique="false">
+            <column ascending="true" name="id_usuario_bloqueio"/>
+         </index>
+         <index name="idx_tb_processo6" unique="false">
+            <column ascending="true" name="id_usuario_cadastro_processo"/>
+         </index>
+         <index name="idx_tb_processo7" unique="false">
+            <column ascending="true" name="id_status"/>
+         </index>
+         <index name="idx_tb_processo_id_caixa" unique="false">
+            <column ascending="true" name="id_caixa"/>
+         </index>
+      </table>
+      <table name="tb_processo_conexao" remarks="Tabela referente a processos que possuem a mesma correlação de dependência" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_processo" nullable="false" remarks="Identificador do processo" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_conexao_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_processo_conexo" nullable="false" remarks="Identificador do processo conexo" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_conexao_id_processo_conexo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" defaultValue="now()" digits="6" id="2" name="dt_processo_conexao" nullable="false" remarks="Data da conexão entre processos" size="29" type="data_hora"/>
+         <primaryKey column="id_processo" sequenceNumberInPK="1"/>
+         <primaryKey column="id_processo_conexo" sequenceNumberInPK="2"/>
+         <index name="tb_processo_conexao_pk" unique="true">
+            <column ascending="true" name="id_processo"/>
+            <column ascending="true" name="id_processo_conexo"/>
+         </index>
+         <index name="idx_tb_processo_conexao1" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="idx_tb_processo_conexao2" unique="false">
+            <column ascending="true" name="id_processo_conexo"/>
+         </index>
+      </table>
+      <table name="tb_processo_documento" remarks="Tabela referente a documentos que compoem o processo" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo_documento'::regclass)" digits="0" id="0" name="id_processo_documento" nullable="false" remarks="Identificador do documento do processo" size="10" type="id">
+            <child column="id_processo_documento" foreignKey="tb_processo_evento_id_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_processo_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_processo_documento" nullable="false" remarks="Descrição do documento no processo" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_processo" nullable="false" remarks="Identificador do processo" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_documento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_usuario_inclusao" nullable="true" remarks="Identificador do usuário que incluiu a conexão do processo" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_documento_id_usuario_inclusao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_usuario_exclusao" nullable="true" remarks="Identificador do usuário que excluiu a conexão do processo" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_documento_id_usuario_exclusao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="5" name="dt_inclusao" nullable="false" remarks="Data de inclusão do documento no processo" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="6" id="6" name="dt_exclusao" nullable="true" remarks="Data de exclusão do documento no processo" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_motivo_exclusao" nullable="true" remarks="Descrição do motivo da exclusão do documento no processo" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="8" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="9" name="id_tipo_processo_documento" nullable="false" remarks="Identificador do tipo de documento no processo" size="10" type="id">
+            <parent column="id_tipo_processo_documento" foreignKey="tb_processo_documento_id_tipo_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_processo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="10" name="id_processo_documento_bin" nullable="false" remarks="Identificador do documento binário" size="10" type="id">
+            <parent column="id_processo_documento_bin" foreignKey="tb_processo_documento_id_processo_documento_bin_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento_bin"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="11" name="ds_observacao_procedimento" nullable="true" remarks="Descrição da observação no procedimento do documento" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="12" name="nr_documento" nullable="true" remarks="Número do documento" size="10" type="inteiro"/>
+         <column autoUpdated="false" digits="0" id="13" name="id_jbpm_task" nullable="true" remarks="Identificador do jbpm" size="19" type="int8"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="14" name="in_documento_sigiloso" nullable="false" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="15" name="id_papel" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_processo_documento_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="16" name="id_usuario_alteracao" nullable="true" remarks="Identificador do último usuário que alterou o documento." size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_documento_id_usuario_alteracao_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="17" name="id_localizacao" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_processo_documento_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="18" name="ds_nome_usuario_inclusao" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="19" name="ds_nome_papel" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="20" name="ds_nome_usuario_alteracao" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="21" name="ds_nome_usuario_exclusao" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="22" name="ds_nome_localizacao" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="6" id="23" name="dt_alteracao" nullable="true" remarks="" size="29" type="data_hora"/>
+         <primaryKey column="id_processo_documento" sequenceNumberInPK="1"/>
+         <index name="sys_c005812" unique="true">
+            <column ascending="true" name="id_processo_documento"/>
+         </index>
+         <index name="idx_tb_processo_documento1" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="idx_tb_processo_documento3" unique="false">
+            <column ascending="true" name="id_usuario_inclusao"/>
+         </index>
+         <index name="idx_tb_processo_documento4" unique="false">
+            <column ascending="true" name="id_usuario_exclusao"/>
+         </index>
+         <index name="idx_tb_processo_documento5" unique="false">
+            <column ascending="true" name="id_tipo_processo_documento"/>
+         </index>
+         <index name="idx_tb_processo_documento6" unique="false">
+            <column ascending="true" name="id_processo_documento_bin"/>
+         </index>
+         <index name="idx_tb_processo_documento7" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="idx_tb_processo_documento8" unique="false">
+            <column ascending="true" name="id_usuario_alteracao"/>
+         </index>
+         <index name="idx_tb_processo_documento9" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+      </table>
+      <table name="tb_processo_documento_bin" remarks="Tabela referente a documentos que compoem o processo, sendo que o formato do armazenamento é binário" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo_documento_bin'::regclass)" digits="0" id="0" name="id_processo_documento_bin" nullable="false" remarks="Identificador do documento binário no processo" size="10" type="id">
+            <child column="id_processo_documento_bin" foreignKey="tb_processo_documento_id_processo_documento_bin_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_extensao" nullable="true" remarks="Descrição da extensão do documento binário" size="19" type="varchar15"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_modelo_documento" nullable="true" remarks="Descrição do modelo de documento" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_md5_documento" nullable="false" remarks="Chave MD5 para o documento" size="32" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="nm_arquivo" nullable="true" remarks="Nome do arquivo do documento" size="300" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_usuario" nullable="true" remarks="Identificador do usuário" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_documento_bin_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="6" name="dt_inclusao" nullable="false" remarks="Data de inclusão do documento" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="7" name="ob_processo_documento" nullable="true" remarks="" size="2147483647" type="bytea"/>
+         <column autoUpdated="false" digits="0" id="8" name="nr_tamanho" nullable="true" remarks="Número do tamanho do documento binário" size="10" type="inteiro"/>
+         <column autoUpdated="false" digits="0" id="9" name="ds_signature" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="10" name="ds_cert_chain" nullable="true" remarks="" size="2147483647" type="text"/>
+         <column autoUpdated="false" digits="0" id="11" name="id_usuario_ultimo_assinar" nullable="true" remarks="Id do último usuário que assinou o documento." size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_documento_bin_id_usuario_ultimo_assinar_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="12" name="ds_nome_usuario_ultimo_assinar" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="13" name="ds_nome_usuario" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="6" id="14" name="dt_primeira_assinatura" nullable="true" remarks="Guarda a data e hora da primeira assinatura do processo documento bin." size="29" type="data_hora"/>
+         <primaryKey column="id_processo_documento_bin" sequenceNumberInPK="1"/>
+         <index name="sys_c005815" unique="true">
+            <column ascending="true" name="id_processo_documento_bin"/>
+         </index>
+         <index name="idx_tb_processo_documento_bin2" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_processo_documento_bin3" unique="false">
+            <column ascending="true" name="id_usuario_ultimo_assinar"/>
+         </index>
+      </table>
+      <table name="tb_processo_evento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo_evento'::regclass)" digits="0" id="0" name="id_processo_evento" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_processo" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_evento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_evento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_evento" foreignKey="tb_processo_evento_id_evento_fkey" implied="false" onDeleteCascade="false" table="tb_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_usuario" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_processo_evento_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_login"/>
+         </column>
+         <column autoUpdated="false" digits="6" id="4" name="dt_atualizacao" nullable="false" remarks="" size="29" type="data_hora"/>
+         <column autoUpdated="false" digits="0" id="5" name="id_processo_documento" nullable="true" remarks="Identificador do documento do processo" size="10" type="id">
+            <parent column="id_processo_documento" foreignKey="tb_processo_evento_id_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="ds_cnpj_usuario" nullable="true" remarks="" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="7" name="ds_cpf_usuario" nullable="true" remarks="" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="8" name="ds_nome_usuario" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="9" name="id_jbpm_task" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="10" name="in_processado" nullable="false" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="11" name="in_verificado_processado" nullable="false" remarks="" size="5" type="boleano"/>
+         <primaryKey column="id_processo_evento" sequenceNumberInPK="1"/>
+         <index name="tb_processo_evento_pkey" unique="true">
+            <column ascending="true" name="id_processo_evento"/>
+         </index>
+         <index name="idx_tb_processo_evento1" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="idx_tb_processo_evento2" unique="false">
+            <column ascending="true" name="id_evento"/>
+         </index>
+         <index name="idx_tb_processo_evento3" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="processoevento_idprocessodocumento_idx" unique="false">
+            <column ascending="true" name="id_processo_documento"/>
+         </index>
+      </table>
+      <table name="tb_processo_jbpm" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_processo" nullable="false" remarks="" size="10" type="int4">
+            <parent column="id_processo" foreignKey="tb_processo_jbpm_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_processinstance" nullable="false" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="0" id="2" name="id_token" nullable="false" remarks="" size="10" type="int4"/>
+         <primaryKey column="id_processo" sequenceNumberInPK="1"/>
+         <primaryKey column="id_processinstance" sequenceNumberInPK="2"/>
+         <primaryKey column="id_token" sequenceNumberInPK="3"/>
+         <index name="tb_processo_jbpm_pkey" unique="true">
+            <column ascending="true" name="id_processo"/>
+            <column ascending="true" name="id_processinstance"/>
+            <column ascending="true" name="id_token"/>
+         </index>
+         <index name="tb_processo_jbpm_id_processinstance_idx" unique="false">
+            <column ascending="true" name="id_processinstance"/>
+         </index>
+         <index name="tb_processo_jbpm_id_processo_idx" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="tb_processo_jbpm_id_token_idx" unique="false">
+            <column ascending="true" name="id_token"/>
+         </index>
+      </table>
+      <table name="tb_processo_localizacao_ibpm" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo_localizacao_ibpm'::regclass)" digits="0" id="0" name="id_processo_localizacao" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_task_jbpm" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_" foreignKey="tb_processo_localizacao_ibpm_id_task_jbpm_fk" implied="false" onDeleteCascade="false" table="jbpm_task"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_processinstance_jbpm" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_" foreignKey="tb_processo_localizacao_ibpm_id_processinstance_jbpm_fk" implied="false" onDeleteCascade="false" table="jbpm_processinstance"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="id_processo" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_localizacao_ibpm_id_processo_fk" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_localizacao" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_processo_localizacao_ibpm_id_localizacao_fk" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_papel" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_processo_localizacao_ibpm_id_papel_fk" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <primaryKey column="id_processo_localizacao" sequenceNumberInPK="1"/>
+         <index name="pk_tb_processo_localizacao_ibpm" unique="true">
+            <column ascending="true" name="id_processo_localizacao"/>
+         </index>
+         <index name="processolocalizacaoibpm_idlocalizacao_idx" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+         <index name="processolocalizacaoibpm_idpapel_idx" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="processolocalizacaoibpm_idprocessinstancejbpm_idx" unique="false">
+            <column ascending="true" name="id_processinstance_jbpm"/>
+         </index>
+         <index name="processolocalizacaoibpm_idprocesso_idx" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="processolocalizacaoibpm_idtaskjbpm_idx" unique="false">
+            <column ascending="true" name="id_task_jbpm"/>
+         </index>
+      </table>
+      <table name="tb_processo_tarefa_evento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_processo_tarefa_evento'::regclass)" digits="0" id="0" name="id_processo_tarefa_evento" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_tarefa_evento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa_evento" foreignKey="tb_processo_tarefa_evento_id_tarefa_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_processo" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_processo" foreignKey="tb_processo_tarefa_evento_id_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="3" name="in_registrado" nullable="false" remarks="" size="5" type="boleano"/>
+         <primaryKey column="id_processo_tarefa_evento" sequenceNumberInPK="1"/>
+         <index name="tb_processo_tarefa_evento_pkey" unique="true">
+            <column ascending="true" name="id_processo_tarefa_evento"/>
+         </index>
+         <index name="idx_tb_processo_tarefa_evento1" unique="false">
+            <column ascending="true" name="id_tarefa_evento"/>
+         </index>
+         <index name="idx_tb_processo_tarefa_evento2" unique="false">
+            <column ascending="true" name="id_processo"/>
+         </index>
+         <index name="tb_processo_tarefa_evento_unq" unique="true">
+            <column ascending="true" name="id_tarefa_evento"/>
+            <column ascending="true" name="id_processo"/>
+         </index>
+      </table>
+      <table name="tb_status" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_status'::regclass)" digits="0" id="0" name="id_status" nullable="false" remarks="Chave Primária da Tabela Status" size="10" type="id">
+            <child column="id_status" foreignKey="tb_evento_id_status_fkey" implied="false" onDeleteCascade="false" table="tb_evento"/>
+            <child column="id_status" foreignKey="tb_processo_id_status_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_status" nullable="false" remarks="Status do Chamado(Aberto, Fechado e outros)" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_ativo" nullable="false" remarks="" size="5" type="ativo"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="3" name="in_mensuravel" nullable="false" remarks="Informa se quem possue este status seu tempo será contado." size="5" type="boleano"/>
+         <primaryKey column="id_status" sequenceNumberInPK="1"/>
+         <index name="tb_status_pkey" unique="true">
+            <column ascending="true" name="id_status"/>
+         </index>
+         <index name="tb_status_ds_status_unq" unique="true"/>
+      </table>
+      <table name="tb_tarefa" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa'::regclass)" digits="0" id="0" name="id_tarefa" nullable="false" remarks="" size="10" type="id">
+            <child column="id_tarefa" foreignKey="tb_caixa_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_caixa"/>
+            <child column="id_tarefa_anterior" foreignKey="tb_caixa_id_tarefa_anterior_fkey" implied="false" onDeleteCascade="false" table="tb_caixa"/>
+            <child column="id_tarefa" foreignKey="tb_tarefa_evento_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento"/>
+            <child column="id_tarefa_origem" foreignKey="tb_tarefa_evento_id_tarefa_origem_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento"/>
+            <child column="id_tarefa" foreignKey="tb_tarefa_jbpm_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_jbpm"/>
+            <child column="id_tarefa_destino" foreignKey="tb_tarefa_transicao_evento_id_tarefa_destino_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_transicao_evento"/>
+            <child column="id_tarefa_origem" foreignKey="tb_tarefa_transicao_evento_id_tarefa_origem_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_transicao_evento"/>
+            <child column="id_tarefa" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="vs_situacao_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_fluxo" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_fluxo" foreignKey="tb_tarefa_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="ds_tarefa" nullable="false" remarks="" size="154" type="varchar150"/>
+         <column autoUpdated="false" digits="0" id="3" name="ds_no" nullable="true" remarks="" size="154" type="varchar150"/>
+         <primaryKey column="id_tarefa" sequenceNumberInPK="1"/>
+         <index name="tb_tarefa_pkey" unique="true">
+            <column ascending="true" name="id_tarefa"/>
+         </index>
+         <index name="idx_tb_tarefa2" unique="false">
+            <column ascending="true" name="ds_tarefa"/>
+         </index>
+         <index name="idx_tb_tarefa3" unique="false">
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+         <index name="tb_tarefa_unq" unique="true">
+            <column ascending="true" name="ds_tarefa"/>
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+      </table>
+      <table name="tb_tarefa_evento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa_evento'::regclass)" digits="0" id="0" name="id_tarefa_evento" nullable="false" remarks="" size="10" type="id">
+            <child column="id_tarefa_evento" foreignKey="tb_processo_tarefa_evento_id_tarefa_evento_fkey" implied="false" onDeleteCascade="false" table="tb_processo_tarefa_evento"/>
+            <child column="id_tarefa_evento" foreignKey="tb_tarefa_evento_agrupamento_id_tarefa_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento_agrupamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_tarefa" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_tarefa_evento_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="in_evento" nullable="false" remarks="Tipos das tarefas que podem acontecer: ET - Entrar na Tarefa RT - Realizar a Tarefa AT - Assinar a Tarefa ST - Sair da Tarefa" size="2" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_tarefa_origem" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_tarefa_evento_id_tarefa_origem_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <primaryKey column="id_tarefa_evento" sequenceNumberInPK="1"/>
+         <index name="tb_tarefa_evento_pkey" unique="true">
+            <column ascending="true" name="id_tarefa_evento"/>
+         </index>
+         <index name="idx_tb_tarefa_evento1" unique="false">
+            <column ascending="true" name="id_tarefa"/>
+         </index>
+         <index name="tarefaevento_idtarefaorigem_idx" unique="false">
+            <column ascending="true" name="id_tarefa_origem"/>
+         </index>
+      </table>
+      <table name="tb_tarefa_evento_agrupamento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa_evento_agrupamento'::regclass)" digits="0" id="0" name="id_tarefa_evento_agrupamento" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_agrupamento" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_agrupamento" foreignKey="tb_tarefa_evento_agrupamento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_agrupamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_tarefa_evento" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_tarefa_evento" foreignKey="tb_tarefa_evento_agrupamento_id_tarefa_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_evento"/>
+         </column>
+         <primaryKey column="id_tarefa_evento_agrupamento" sequenceNumberInPK="1"/>
+         <index name="tb_tarefa_evento_agrupamento_pkey" unique="true">
+            <column ascending="true" name="id_tarefa_evento_agrupamento"/>
+         </index>
+         <index name="idx_tb_tarefa_evento_agrupamento1" unique="false">
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+         <index name="idx_tb_tarefa_evento_agrupamento2" unique="false">
+            <column ascending="true" name="id_tarefa_evento"/>
+         </index>
+         <index name="tb_tarefa_evento_agrupamento_unq" unique="true">
+            <column ascending="true" name="id_agrupamento"/>
+            <column ascending="true" name="id_tarefa_evento"/>
+         </index>
+      </table>
+      <table name="tb_tarefa_jbpm" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa_jbpm'::regclass)" digits="0" id="0" name="id_tarefa_jbpm" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_tarefa" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_tarefa_jbpm_id_tarefa_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_jbpm_task" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_" foreignKey="tb_tarefa_jbpm_id_jbpm_task_fkey" implied="false" onDeleteCascade="false" table="jbpm_task"/>
+         </column>
+         <primaryKey column="id_tarefa_jbpm" sequenceNumberInPK="1"/>
+         <index name="tb_tafera_jbpm_pkey" unique="true">
+            <column ascending="true" name="id_tarefa_jbpm"/>
+         </index>
+         <index name="idx_tb_tarefa_jbpm1" unique="false">
+            <column ascending="true" name="id_jbpm_task"/>
+         </index>
+         <index name="idx_tb_tarefa_jbpm2" unique="false">
+            <column ascending="true" name="id_tarefa"/>
+         </index>
+      </table>
+      <table name="tb_tarefa_transicao_evento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa_transicao_evento'::regclass)" digits="0" id="0" name="id_tarefa_transicao_evento" nullable="false" remarks="" size="10" type="id">
+            <child column="id_tarefa_transicao_evento" foreignKey="tb_tarefa_transicao_evento_agru_id_tarefa_transicao_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_transicao_evento_agrupamento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_tarefa_origem" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_tarefa_transicao_evento_id_tarefa_origem_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_tarefa_destino" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="tb_tarefa_transicao_evento_id_tarefa_destino_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <primaryKey column="id_tarefa_transicao_evento" sequenceNumberInPK="1"/>
+         <index name="tb_verificar_evento_pkey" unique="true">
+            <column ascending="true" name="id_tarefa_transicao_evento"/>
+         </index>
+         <index name="idx_tb_verificar_evento1" unique="false">
+            <column ascending="true" name="id_tarefa_origem"/>
+         </index>
+         <index name="idx_tb_verificar_evento2" unique="false">
+            <column ascending="true" name="id_tarefa_destino"/>
+         </index>
+         <index name="tb_tarefa_transicao_evento_unq" unique="true">
+            <column ascending="true" name="id_tarefa_origem"/>
+            <column ascending="true" name="id_tarefa_destino"/>
+         </index>
+      </table>
+      <table name="tb_tarefa_transicao_evento_agrupamento" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tarefa_transicao_evento_agrupamento'::regclass)" digits="0" id="0" name="id_tarefa_transicao_evento_agrupamento" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_tarefa_transicao_evento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tarefa_transicao_evento" foreignKey="tb_tarefa_transicao_evento_agru_id_tarefa_transicao_evento_fkey" implied="false" onDeleteCascade="false" table="tb_tarefa_transicao_evento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_agrupamento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_agrupamento" foreignKey="tb_tarefa_transicao_evento_agrupamen_id_agrupamento_evento_fkey" implied="false" onDeleteCascade="false" table="tb_agrupamento"/>
+         </column>
+         <primaryKey column="id_tarefa_transicao_evento_agrupamento" sequenceNumberInPK="1"/>
+         <index name="tb_agrupamento_verificar_evento_pkey" unique="true">
+            <column ascending="true" name="id_tarefa_transicao_evento_agrupamento"/>
+         </index>
+         <index name="idx_tb_agrupamento_verificar_evento1" unique="false">
+            <column ascending="true" name="id_tarefa_transicao_evento"/>
+         </index>
+         <index name="idx_tb_agrupamento_verificar_evento2" unique="false">
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+         <index name="tb_agrupamento_verificar_evento_unq" unique="true">
+            <column ascending="true" name="id_tarefa_transicao_evento"/>
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+      </table>
+      <table name="tb_tipo_modelo_documento" remarks="Tabela referente a tipos de modelos de documentos que são possíveis dentro do sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tipo_modelo_documento'::regclass)" digits="0" id="0" name="id_tipo_modelo_documento" nullable="false" remarks="Identificador do tipo de modelo de documento" size="10" type="id">
+            <child column="id_tipo_modelo_documento" foreignKey="tb_modelo_documento_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_modelo_documento"/>
+            <child column="id_tipo_modelo_documento" foreignKey="tb_tipo_modelo_documento_papel_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento_papel"/>
+            <child column="id_tipo_modelo_documento" foreignKey="tb_variavel_tipo_modelo_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_variavel_tipo_modelo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_tipo_modelo_documento" nullable="false" remarks="Descrição do tipo de modelo de documento" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="2" name="ds_abreviacao" nullable="false" remarks="Descriçaõ da abreviação do tipo de modelo de documento" size="54" type="varchar50"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_grupo_modelo_documento" nullable="false" remarks="Identificador do grupo de modelo de documento" size="10" type="id">
+            <parent column="id_grupo_modelo_documento" foreignKey="tb_tipo_modelo_documento_id_grupo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_grupo_modelo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="in_ativo" nullable="true" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <primaryKey column="id_tipo_modelo_documento" sequenceNumberInPK="1"/>
+         <index name="tb_tipo_modelo_documento_pkey" unique="true">
+            <column ascending="true" name="id_tipo_modelo_documento"/>
+         </index>
+         <index name="idx_tb_tipo_modelo_documento1" unique="false">
+            <column ascending="true" name="id_grupo_modelo_documento"/>
+         </index>
+      </table>
+      <table name="tb_tipo_modelo_documento_papel" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tipo_modelo_documento_papel'::regclass)" digits="0" id="0" name="id_tipo_modelo_documento_papel" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_tipo_modelo_documento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tipo_modelo_documento" foreignKey="tb_tipo_modelo_documento_papel_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_papel" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_tipo_modelo_documento_papel_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <primaryKey column="id_tipo_modelo_documento_papel" sequenceNumberInPK="1"/>
+         <index name="tb_tipo_modelo_documento_papel_pkey" unique="true">
+            <column ascending="true" name="id_tipo_modelo_documento_papel"/>
+         </index>
+         <index name="idx_tb_tipo_modelo_documento_papel1" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="idx_tb_tipo_modelo_documento_papel2" unique="false">
+            <column ascending="true" name="id_tipo_modelo_documento"/>
+         </index>
+      </table>
+      <table name="tb_tipo_processo_documento" remarks="Tabela referente a tipos de documentos que o processo poderá utilizar" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tipo_processo_documento'::regclass)" digits="0" id="0" name="id_tipo_processo_documento" nullable="false" remarks="Identificador do tipo de documento no processo" size="10" type="id">
+            <child column="id_tipo_processo_documento" foreignKey="tb_processo_documento_id_tipo_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_tipo_processo_documento" foreignKey="tb_tipo_processo_documento_pape_id_tipo_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_processo_documento_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_tipo_processo_documento" nullable="false" remarks="Descrição do tipo de documento no processo" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_sistema" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="cd_tipo_documento" nullable="true" remarks="" size="1" type="bool"/>
+         <column autoUpdated="false" digits="0" id="5" name="cd_documento" nullable="true" remarks="Guardar o código das petições de acordo com a TUP" size="34" type="varchar30"/>
+         <column autoUpdated="false" digits="0" id="6" name="in_tipo_documento" nullable="true" remarks="Indica se o tipo de documento será exclusivo dos documento html, binários ou dos dois" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="7" name="in_anexar" nullable="true" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="8" name="in_numera" nullable="true" remarks="" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="9" name="ds_tipo_processo_documento_observacao" nullable="true" remarks="" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="10" name="ds_mascara" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="11" name="tp_visibilidade" nullable="true" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="12" name="id_agrupamento" nullable="true" remarks="Identificador do agrupamento" size="10" type="id">
+            <parent column="id_agrupamento" foreignKey="tb_tipo_processo_documento_id_agrupamento_fkey" implied="false" onDeleteCascade="false" table="tb_agrupamento"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="13" name="in_publico" nullable="false" remarks="Serve para indicar se o tipo de documento é publico." size="5" type="boleano"/>
+         <column autoUpdated="false" defaultValue="'U'::bpchar" digits="0" id="14" name="in_obriga_assinatura" nullable="true" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_tipo_processo_documento" sequenceNumberInPK="1"/>
+         <index name="pk_tb_tipo_processo_documento" unique="true">
+            <column ascending="true" name="id_tipo_processo_documento"/>
+         </index>
+         <index name="tb_tipo_processo_documento_ds_tipo_processo_unq" unique="true"/>
+         <index name="tb_tipo_processo_documento_id_agrupamento_idx" unique="false">
+            <column ascending="true" name="id_agrupamento"/>
+         </index>
+      </table>
+      <table name="tb_tipo_processo_documento_papel" remarks="" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_tipo_processo_documento_papel'::regclass)" digits="0" id="0" name="id_tipo_processo_documento_papel" nullable="false" remarks="" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_tipo_processo_documento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tipo_processo_documento" foreignKey="tb_tipo_processo_documento_pape_id_tipo_processo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_processo_documento"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="id_papel" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_tipo_processo_documento_papel_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="3" name="in_obrigatorio" nullable="true" remarks="" size="5" type="boleano"/>
+         <primaryKey column="id_tipo_processo_documento_papel" sequenceNumberInPK="1"/>
+         <index name="tb_tipo_processo_documento_papel_pkey" unique="true">
+            <column ascending="true" name="id_tipo_processo_documento_papel"/>
+         </index>
+         <index name="idx_tb_tipo_documento_pessoa1" unique="false">
+            <column ascending="true" name="id_tipo_processo_documento"/>
+         </index>
+         <index name="idx_tb_tipo_documento_pessoa2" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="tb_tipo_processo_documento_papel_unq" unique="true">
+            <column ascending="true" name="id_tipo_processo_documento"/>
+            <column ascending="true" name="id_papel"/>
+         </index>
+      </table>
+      <table name="tb_usuario" remarks="Tabela referente a usuários que terão acesso ao sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_usuario'::regclass)" digits="0" id="0" name="id_usuario" nullable="false" remarks="Identificador do usuário" size="10" type="id">
+            <child column="id_usuario_atualizacao" foreignKey="fk_abrigo_morcego_usuario_atu" implied="false" onDeleteCascade="false" table="tb_abrigo_morcego"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_abrigo_morcego_usuario_cad" implied="false" onDeleteCascade="false" table="tb_abrigo_morcego"/>
+            <child column="id_usuario" foreignKey="tb_ajuda_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_ajuda"/>
+            <child column="id_usuario" foreignKey="tb_assinatura_documento_usuario" implied="false" onDeleteCascade="false" table="tb_assinatura_documento"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_ata_usuario" implied="false" onDeleteCascade="false" table="tb_ata"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_usuario_tb_auto_infracao" implied="false" onDeleteCascade="false" table="tb_auto_infracao"/>
+            <child column="id_usuario_impressao" foreignKey="fk_auto_infracao_usuario_impressao" implied="false" onDeleteCascade="false" table="tb_auto_infracao"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_auto_infracao_arquivo_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_auto_infracao_arquivo"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_aut_vac_usuario" implied="false" onDeleteCascade="false" table="tb_autorizacao_vacinacao"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_biosseguridade_usuario_atu" implied="false" onDeleteCascade="false" table="tb_biosseguridade"/>
+            <child column="id_usuario" foreignKey="tb_bloqueio_usuario_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_bloqueio_usuario"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_boleto_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_boleto_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+            <child column="id_usuario_emissao" foreignKey="fk_boleto_id_usuario_emissao" implied="false" onDeleteCascade="false" table="tb_boleto"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_cfo_usuario_atualizou" implied="false" onDeleteCascade="false" table="tb_cfo"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_cfo_usuario_cad" implied="false" onDeleteCascade="false" table="tb_cfo"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_classificacao_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_classificacao_receita"/>
+            <child column="id_usuario" foreignKey="tb_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_controle_login_sem_assinatura"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_usuario_cadastro_pkey" implied="false" onDeleteCascade="false" table="tb_controle_login_sem_assinatura"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_controle_populacional_usuatualizacao" implied="false" onDeleteCascade="false" table="tb_controle_populacional_hematofago"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_controle_populacional_usucadastro" implied="false" onDeleteCascade="false" table="tb_controle_populacional_hematofago"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_convenio_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_convenio_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_convenio_fundo"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_dae_tb_usuario" implied="false" onDeleteCascade="false" table="tb_dae"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_dae_usuario_cad" implied="false" onDeleteCascade="false" table="tb_dae"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_dt_venc_ano_mes_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_data_vencimento_ano_mes"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_dt_venc_ano_mes_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_data_vencimento_ano_mes"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_dec_cap_leite_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_declaracao_captacao_leite"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_dec_cap_leite_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_declaracao_captacao_leite"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_usuario_alteracao" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_declaracao_mep"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_usuario_aprovacao" implied="false" onDeleteCascade="false" table="tb_declaracao_mep_retificacao"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_declaracao_mep_retificacao"/>
+            <child column="id_usuario_destino" foreignKey="fk_destinatario_usuario" implied="false" onDeleteCascade="false" table="tb_destinatario_mensagem"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_tb_doacao_partilha_vacina_usuario" implied="false" onDeleteCascade="false" table="tb_doacao_partilha_vacina"/>
+            <child column="id_usuario" foreignKey="tb_endereco_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_endereco"/>
+            <child column="id_usuario_cadastrador" foreignKey="tb_endereco_id_usuario_cadastrador_fkey" implied="false" onDeleteCascade="false" table="tb_endereco"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_enquadramento_legal_papel_tb_usuario" implied="false" onDeleteCascade="false" table="tb_enquadramento_legal_papel"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_estabelecimento_tb_usuario" implied="false" onDeleteCascade="false" table="tb_estabelecimento"/>
+            <child column="id_usuario_emissao_registro" foreignKey="rr_evento_usuario_emissao" implied="false" onDeleteCascade="false" table="tb_evento_agropecuario"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_exploracao_usuario_atu" implied="false" onDeleteCascade="false" table="tb_exploracao"/>
+            <child column="id_usuario_inativacao" foreignKey="rr_exploracao_usuario_ina" implied="false" onDeleteCascade="false" table="tb_exploracao"/>
+            <child column="id_usuario_suspensao" foreignKey="rr_exploracao_usuario_sus" implied="false" onDeleteCascade="false" table="tb_exploracao"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_fin_planejtamento_usuario_atu" implied="false" onDeleteCascade="false" table="tb_finalidade_planejamento"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_fin_planejtamento_usuario_cad" implied="false" onDeleteCascade="false" table="tb_finalidade_planejamento"/>
+            <child column="id_usuario_publicacao" foreignKey="tb_fluxo_id_usuario_publicacao_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_form_vend_hab_usuatu" implied="false" onDeleteCascade="false" table="tb_form_vendido_habilitado"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_form_vend_hab_usucad" implied="false" onDeleteCascade="false" table="tb_form_vendido_habilitado"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_formulario_uad_venda_tb_usuario" implied="false" onDeleteCascade="false" table="tb_formulario_uad_venda"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_funcionario_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_funcionario"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_funcionario_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_funcionario"/>
+            <child column="id_usuario_geracao" foreignKey="rr_ger_relatorio_user" implied="false" onDeleteCascade="false" table="tb_geracao_relatorio"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_gta_usuario" implied="false" onDeleteCascade="false" table="tb_gta"/>
+            <child column="id_usuario" foreignKey="rr_usuario_alteracao_situacao_gta" implied="false" onDeleteCascade="false" table="tb_gta_alteracao_situacao"/>
+            <child column="id_usuario" foreignKey="rr_usuario_impressao_segunda_via_gta" implied="false" onDeleteCascade="false" table="tb_gta_impressao_segunda_via"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_gta_oe_usuario" implied="false" onDeleteCascade="false" table="tb_gta_origem_outro_estado"/>
+            <child column="id_usuario" foreignKey="tb_historico_ajuda_id_usuario_fk" implied="false" onDeleteCascade="false" table="tb_historico_ajuda"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_indice_tb_usuario" implied="false" onDeleteCascade="false" table="tb_indice"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_indice_valor_tb_usuario" implied="false" onDeleteCascade="false" table="tb_indice_valor"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_insumo_exame_usuario" implied="false" onDeleteCascade="false" table="tb_insumo_exame"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_item_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_item_receita"/>
+            <child column="id_usuario" foreignKey="rr_justificativa_impressao_02" implied="false" onDeleteCascade="false" table="tb_justificativa_impressao"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_laboratorio_usuario_atualizou" implied="false" onDeleteCascade="false" table="tb_laboratorio"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_laboratorio_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_laboratorio"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_lancamento_usuario" implied="false" onDeleteCascade="false" table="tb_lancamento"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_lancamento_doses_usu_att" implied="false" onDeleteCascade="false" table="tb_lancamento_doses_insumo_exame"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_lancamento_doses_usu_cad" implied="false" onDeleteCascade="false" table="tb_lancamento_doses_insumo_exame"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_lancamento_doses_usu_att" implied="false" onDeleteCascade="false" table="tb_lancamento_doses_vacina"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_lancamento_doses_usu_cad" implied="false" onDeleteCascade="false" table="tb_lancamento_doses_vacina"/>
+            <child column="id_usuario_atualizacao" foreignKey="tb_local_realizacao_exame_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_local_realizacao_exame"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_local_realizacao_exame_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_local_realizacao_exame"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_local_realizacao_exame_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_local_realizacao_exame_prof_animal"/>
+            <child column="id_usuario" foreignKey="tb_log_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_log"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_lote_de_usuario_alteracao" implied="false" onDeleteCascade="false" table="tb_lote_dep"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_lote_dep_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_lote_dep"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_lote_pagamento_tb_usuario" implied="false" onDeleteCascade="false" table="tb_lote_pagamento"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_lote_pagamento_usuario" implied="false" onDeleteCascade="false" table="tb_lote_pagamento"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_manutencao_usuario" implied="false" onDeleteCascade="false" table="tb_manutencao"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_marca_agro_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_marca_comercial_agro"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_marca_agro_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_marca_comercial_agro"/>
+            <child column="id_usuario_remetente" foreignKey="fk_mensagem_usuario_remetente" implied="false" onDeleteCascade="false" table="tb_mensagem"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_nota_fiscal_usuario_att" implied="false" onDeleteCascade="false" table="tb_nota_fiscal"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_nota_fiscal_usuario_cad" implied="false" onDeleteCascade="false" table="tb_nota_fiscal"/>
+            <child column="id_usuario_assinatura" foreignKey="fk_notificacao_assinatura" implied="false" onDeleteCascade="false" table="tb_notificacao"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_nucleo_usuario" implied="false" onDeleteCascade="false" table="tb_nucleo"/>
+            <child column="id_usuario_inativacao" foreignKey="rr_nucleo_usuario_ina" implied="false" onDeleteCascade="false" table="tb_nucleo"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_nucleo_info_usuario" implied="false" onDeleteCascade="false" table="tb_nucleo_info_adicionais"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_nucleo_sub_usuario" implied="false" onDeleteCascade="false" table="tb_nucleo_substatus"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_opcao_recolhimento_fundo_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_opcao_recolhimento_fundo"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_opcao_recolhimento_fundo_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_opcao_recolhimento_fundo"/>
+            <child column="id_usuario_modificacao" foreignKey="tb_parametro_id_usuario_modificacao_fkey" implied="false" onDeleteCascade="false" table="tb_parametro"/>
+            <child column="id_usuario" foreignKey="rr_pessoa_usuario" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_pessoa_usuario_cad" implied="false" onDeleteCascade="false" table="tb_pessoa"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_planejamento_fisc_usu_atu" implied="false" onDeleteCascade="false" table="tb_planejamento_fiscalizacao"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_planejamento_fisc_usu_cad" implied="false" onDeleteCascade="false" table="tb_planejamento_fiscalizacao"/>
+            <child column="id_usuario_bloqueio" foreignKey="tb_processo_id_usuario_bloqueio_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+            <child column="id_usuario_cadastro_processo" foreignKey="tb_processo_id_usuario_cadastro_processo_fkey" implied="false" onDeleteCascade="false" table="tb_processo"/>
+            <child column="id_usuario_alteracao" foreignKey="tb_processo_documento_id_usuario_alteracao_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_usuario_exclusao" foreignKey="tb_processo_documento_id_usuario_exclusao_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_usuario_inclusao" foreignKey="tb_processo_documento_id_usuario_inclusao_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento"/>
+            <child column="id_usuario" foreignKey="tb_processo_documento_bin_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento_bin"/>
+            <child column="id_usuario_ultimo_assinar" foreignKey="tb_processo_documento_bin_id_usuario_ultimo_assinar_fkey" implied="false" onDeleteCascade="false" table="tb_processo_documento_bin"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_prod_prop_usuario_att" implied="false" onDeleteCascade="false" table="tb_produtor_propriedade"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_prof_hab_especie_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_profissional_hab_especie"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_prof_hab_especie_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_profissional_hab_especie"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_prop_subs_usuario_atu" implied="false" onDeleteCascade="false" table="tb_propriedade_substatus"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_prop_sub_veg_id_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_propriedade_substatus_vegetal"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_prop_sub_veg_id_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_propriedade_substatus_vegetal"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_ptv_usuario_atualizou" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_ptv_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_ptv"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_ptv_oe_usuario_atualizou" implied="false" onDeleteCascade="false" table="tb_ptv_outro_estado"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_ptv_oe_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_ptv_outro_estado"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_receita_tb_usuario" implied="false" onDeleteCascade="false" table="tb_receita"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_receita_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_receita_agronomica"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_receita_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_receita_agronomica"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_recepcao_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_recepcao_nota_fiscal"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_rec_taxas_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_recolhimento_taxas"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_rec_taxas_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_recolhimento_taxas"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_registro_revendedora_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_registro_revendedora_insumos"/>
+            <child column="id_usuario_atualizacao" foreignKey="tb_responsavel_estabelecimento_id_usuario_atualizacao_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_estabelecimento"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_responsavel_estabelecimento_id_usuario_cadastro_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_estabelecimento"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_responsavel_fabricante_agrotoxico_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_responsavel_fabricante_agrotoxico"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_responsavel_fabricante_agrotoxico_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_responsavel_fabricante_agrotoxico"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_responsavel_integ_coop_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_responsavel_integradora_cooperativa"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_tb_responsavel_integ_coop_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_responsavel_integradora_cooperativa"/>
+            <child column="id_usuario_atualizacao" foreignKey="tb_responsavel_produtor_id_usuario_atualizacao_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_produtor"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_responsavel_produtor_id_usuario_cadastro_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_produtor"/>
+            <child column="id_usuario_atualizacao" foreignKey="tb_responsavel_promotora_evento_id_usuario_atualizacao_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_promotora_evento"/>
+            <child column="id_usuario_cadastro" foreignKey="tb_responsavel_promotora_evento_id_usuario_cadastro_fkey" implied="false" onDeleteCascade="false" table="tb_responsavel_promotora_evento"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_tb_revendedora_insumos_usu_att" implied="false" onDeleteCascade="false" table="tb_revendedora_insumos"/>
+            <child column="id_usuario_ativacao" foreignKey="rr_rev_ins_usuario_ativacao" implied="false" onDeleteCascade="false" table="tb_revendedora_insumos_func"/>
+            <child column="id_usuario_inativacao" foreignKey="rr_rev_ins_usuario_inativacao" implied="false" onDeleteCascade="false" table="tb_revendedora_insumos_func"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_status_veg_id_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_status_vegetal"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_status_veg_id_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_status_vegetal"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_substatus_veg_id_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_substatus_vegetal"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_substatus_veg_id_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_substatus_vegetal"/>
+            <child column="id_usuario_atualizou" foreignKey="fk_usuario_taxa_emissao_gta" implied="false" onDeleteCascade="false" table="tb_taxa_emissao_gta"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tipo_finalidade_gta_usuario" implied="false" onDeleteCascade="false" table="tb_tipo_finalidade_gta"/>
+            <child column="id_usuario_atualizacao" foreignKey="rr_tipo_infrator_id_usuario_atualizacao" implied="false" onDeleteCascade="false" table="tb_tipo_infrator"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_tipo_infrator_id_usuario_cadastro" implied="false" onDeleteCascade="false" table="tb_tipo_infrator"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_uni_cons_sub_id_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_unidade_consolidacao_substatus"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_uni_cons_sub_id_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_unidade_consolidacao_substatus"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_uni_prod_sub_id_usr_atualizacao" implied="false" onDeleteCascade="false" table="tb_unidade_producao_substatus"/>
+            <child column="id_usuario_cadastro" foreignKey="fk_uni_prod_sub_id_usr_cadastro" implied="false" onDeleteCascade="false" table="tb_unidade_producao_substatus"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_usuario_usu_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+            <child column="id_usuario" foreignKey="tb_usuario_localizacao_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_localizacao"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_vacina_usuario" implied="false" onDeleteCascade="false" table="tb_vacina"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_vacinacao_usuario" implied="false" onDeleteCascade="false" table="tb_vacinacao"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_vac_partida_usuario" implied="false" onDeleteCascade="false" table="tb_vacinacao_partida"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_vac_partida_usuario_compl" implied="false" onDeleteCascade="false" table="tb_vacinacao_partida_compl"/>
+            <child column="id_usuario_atualizacao" foreignKey="fk_tb_venda_formulario_gta_tb_usuario" implied="false" onDeleteCascade="false" table="tb_venda_formulario_gta"/>
+            <child column="id_usuario_cadastro" foreignKey="rr_venda_form_usuario" implied="false" onDeleteCascade="false" table="tb_venda_formulario_gta"/>
+            <child column="id_usuario_atualizou" foreignKey="rr_venda_prop_usuario" implied="false" onDeleteCascade="false" table="tb_venda_propriedade"/>
+            <parent column="id_usuario" foreignKey="tb_usuario_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario_login"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="in_bloqueio" nullable="false" remarks="Indicador se o usuário está bloqueado para acesso ao sistema" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="2" name="in_provisorio" nullable="true" remarks="indicador se o usuário tem o acesso provisório ao sistema" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_dado_bancario" nullable="true" remarks="Dados bancarios do usuário" size="10" type="int4">
+            <parent column="id_dado_bancario" foreignKey="rr_dado_bancario" implied="false" onDeleteCascade="false" table="tb_dado_bancario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_cargo_funcao" nullable="true" remarks="Cargo/Função - indica o cargo ou funcção do usuário no ima" size="10" type="int4">
+            <parent column="id_cargo_funcao" foreignKey="rr_usuario_cargo_funcao" implied="false" onDeleteCascade="false" table="tb_cargo_funcao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_esfera_servico_oficial" nullable="true" remarks="Esfera do serviço oficial ou Conveniado - indica a esfera ou convenio do usuário" size="10" type="int4">
+            <parent column="id_esfera_servico_oficial" foreignKey="rr_esfera_servico_oficial" implied="false" onDeleteCascade="false" table="tb_esfera_servico_oficial"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="nr_masp_reg_inst_conveniada" nullable="true" remarks="Masp ou Registro na instituição conveniada" size="30" type="varchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="7" name="in_servico_oficial" nullable="false" remarks="Serviço Oficial - Indica se a pessoa trabalha para o orgão de defesa" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="8" name="in_recadastrado" nullable="false" remarks="Usuário Recadastrado - indica se o usuário foi recadastrado" size="1" type="bpchar"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="9" name="in_smart_card_emitido" nullable="false" remarks="Smart card emitido - indica se o smart card do usuário foi emitido" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="10" name="tp_grupo_sanguineo" nullable="true" remarks="Grupo Sanguíneo do Usuário - Apositive(A+), Anegative(A-),Bpositive(B+), Bnegative(B-), ABpositive(AB+), ABnegative(AB-), Opositive(O+), Onegative(O-)" size="10" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="11" name="id_arquivo_bin" nullable="true" remarks="Relação com o arquivo que representa a foto do usuario." size="10" type="int4">
+            <parent column="id_arquivo_bin" foreignKey="rr_tb_usuario_arquivo_bin" implied="false" onDeleteCascade="false" table="tb_arquivo_bin"/>
+         </column>
+         <column autoUpdated="false" defaultValue="'S'::bpchar" digits="0" id="12" name="in_login_assinatura" nullable="false" remarks="Informa se o usuÃ¡rio vai logar com certificado digital." size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="0" id="13" name="id_usuario_cadastro" nullable="true" remarks="" size="10" type="int4">
+            <parent column="id_usuario" foreignKey="rr_usuario_usu_cadastro" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="14" name="id_usuario_atualizacao" nullable="true" remarks="" size="10" type="int4"/>
+         <column autoUpdated="false" digits="6" id="15" name="dt_cadastro" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" digits="6" id="16" name="dt_atualizacao" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="17" name="in_imprimiu_instrucoes" nullable="false" remarks="" size="1" type="bpchar"/>
+         <column autoUpdated="false" digits="6" id="18" name="dt_envio_contingencia" nullable="true" remarks="" size="29" type="timestamp"/>
+         <column autoUpdated="false" defaultValue="'N'::bpchar" digits="0" id="19" name="in_imprimiu_instrucoes_sidagro" nullable="false" remarks="" size="1" type="bpchar"/>
+         <primaryKey column="id_usuario" sequenceNumberInPK="1"/>
+         <index name="tb_usuario_pkey" unique="true">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_usuario_cargo_funcao" unique="false">
+            <column ascending="true" name="id_cargo_funcao"/>
+         </index>
+         <index name="idx_tb_usuario_dado_bancario" unique="false">
+            <column ascending="true" name="id_dado_bancario"/>
+         </index>
+         <index name="idx_tb_usuario_esfera_servico_oficia" unique="false">
+            <column ascending="true" name="id_esfera_servico_oficial"/>
+         </index>
+         <index name="idx_tb_usuario_id_arquivo_bin" unique="false">
+            <column ascending="true" name="id_arquivo_bin"/>
+         </index>
+         <index name="idx_tb_usuario_id_usuario_atualizacao" unique="false">
+            <column ascending="true" name="id_usuario_atualizacao"/>
+         </index>
+         <index name="idx_tb_usuario_id_usuario_cadastro" unique="false">
+            <column ascending="true" name="id_usuario_cadastro"/>
+         </index>
+      </table>
+      <table name="tb_usuario_localizacao" remarks="Tabela referente a localização dos usuários, para acessar ao sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_usuario_localizacao'::regclass)" digits="0" id="0" name="id_usuario_localizacao" nullable="false" remarks="Identificador da composição usuário x localização" size="10" type="id"/>
+         <column autoUpdated="false" digits="0" id="1" name="id_usuario" nullable="false" remarks="Identificador do usuário" size="10" type="id">
+            <parent column="id_usuario" foreignKey="tb_usuario_localizacao_id_usuario_fkey" implied="false" onDeleteCascade="false" table="tb_usuario"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="2" name="in_responsavel_localizacao" nullable="false" remarks="Indicador se a composição de usuário, cargo e localização, é responsável pela localização" size="5" type="boleano"/>
+         <column autoUpdated="false" digits="0" id="3" name="id_localizacao" nullable="false" remarks="Identificador da localização" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_usuario_localizacao_id_localizacao_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="4" name="id_papel" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_papel" foreignKey="tb_usuario_localizacao_id_papel_fkey" implied="false" onDeleteCascade="false" table="tb_papel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_estrutura" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_localizacao" foreignKey="tb_usuario_localizacao_id_estrutura_fkey" implied="false" onDeleteCascade="false" table="tb_localizacao"/>
+         </column>
+         <primaryKey column="id_usuario_localizacao" sequenceNumberInPK="1"/>
+         <index name="sys_c005789" unique="true">
+            <column ascending="true" name="id_usuario_localizacao"/>
+         </index>
+         <index name="idx_tb_usuario_localizacao2" unique="false">
+            <column ascending="true" name="id_usuario"/>
+         </index>
+         <index name="idx_tb_usuario_localizacao4" unique="false">
+            <column ascending="true" name="id_localizacao"/>
+         </index>
+         <index name="idx_tb_usuario_localizacao5" unique="false">
+            <column ascending="true" name="id_papel"/>
+         </index>
+         <index name="idx_tb_usuario_localizacao6" unique="false">
+            <column ascending="true" name="id_estrutura"/>
+         </index>
+         <index name="tb_usuario_localizacao_id_usuario_key" unique="true">
+            <column ascending="true" name="id_usuario"/>
+            <column ascending="true" name="id_papel"/>
+            <column ascending="true" name="id_localizacao"/>
+            <column ascending="true" name="id_estrutura"/>
+         </index>
+      </table>
+      <table name="tb_variavel" remarks="Tabela referente a variáveis a serem utilizadas no sistema" schema="core" type="TABLE">
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_variavel'::regclass)" digits="0" id="0" name="id_variavel" nullable="false" remarks="Identificador da variável" size="10" type="id">
+            <child column="id_variavel" foreignKey="tb_variavel_fluxo_id_variavel_fkey" implied="false" onDeleteCascade="false" table="tb_variavel_fluxo"/>
+            <child column="id_variavel" foreignKey="tb_variavel_tipo_modelo_id_variavel_fkey" implied="false" onDeleteCascade="false" table="tb_variavel_tipo_modelo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="ds_variavel" nullable="false" remarks="Descrição da variável" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="2" name="vl_variavel" nullable="false" remarks="Valor da variável" size="204" type="varchar200"/>
+         <column autoUpdated="false" digits="0" id="3" name="in_ativo" nullable="false" remarks="Indicador se o elemento está ativo" size="5" type="ativo"/>
+         <primaryKey column="id_variavel" sequenceNumberInPK="1"/>
+         <index name="tb_variavel_pkey" unique="true">
+            <column ascending="true" name="id_variavel"/>
+         </index>
+         <index name="tb_variavel_ds_variavel_unq" unique="true"/>
+      </table>
+      <table name="tb_variavel_fluxo" remarks="Tabela referente a variáveis que compoem um fluxo no sistema" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_variavel" nullable="false" remarks="Identificador da variável" size="10" type="id">
+            <parent column="id_variavel" foreignKey="tb_variavel_fluxo_id_variavel_fkey" implied="false" onDeleteCascade="false" table="tb_variavel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_fluxo" nullable="false" remarks="Identificador do fluxo" size="10" type="id">
+            <parent column="id_fluxo" foreignKey="tb_variavel_fluxo_id_fluxo_fkey" implied="false" onDeleteCascade="false" table="tb_fluxo"/>
+         </column>
+         <primaryKey column="id_variavel" sequenceNumberInPK="1"/>
+         <primaryKey column="id_fluxo" sequenceNumberInPK="2"/>
+         <index name="tb_variavel_assunto_pkey" unique="true">
+            <column ascending="true" name="id_variavel"/>
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+         <index name="idx_tb_variavel_assunto1" unique="false">
+            <column ascending="true" name="id_variavel"/>
+         </index>
+         <index name="idx_tb_variavel_assunto2" unique="false">
+            <column ascending="true" name="id_fluxo"/>
+         </index>
+      </table>
+      <table name="tb_variavel_tipo_modelo" remarks="Tabela referente a variável que poderá utilizar um tipo de modelo de documento" schema="core" type="TABLE">
+         <column autoUpdated="false" digits="0" id="0" name="id_variavel" nullable="false" remarks="Identificador da variável" size="10" type="id">
+            <parent column="id_variavel" foreignKey="tb_variavel_tipo_modelo_id_variavel_fkey" implied="false" onDeleteCascade="false" table="tb_variavel"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="1" name="id_tipo_modelo_documento" nullable="false" remarks="" size="10" type="id">
+            <parent column="id_tipo_modelo_documento" foreignKey="tb_variavel_tipo_modelo_id_tipo_modelo_documento_fkey" implied="false" onDeleteCascade="false" table="tb_tipo_modelo_documento"/>
+         </column>
+         <column autoUpdated="true" defaultValue="nextval('sq_tb_variavel_tipo_modelo'::regclass)" digits="0" id="2" name="id_variavel_tipo_modelo" nullable="false" remarks="" size="10" type="id"/>
+         <primaryKey column="id_variavel_tipo_modelo" sequenceNumberInPK="1"/>
+         <index name="tb_variavel_tipo_modelo_pkey" unique="true">
+            <column ascending="true" name="id_variavel_tipo_modelo"/>
+         </index>
+         <index name="idx_tb_variavel_tipo_modelo1" unique="false">
+            <column ascending="true" name="id_variavel"/>
+         </index>
+         <index name="idx_tb_variavel_tipo_modelo2" unique="false">
+            <column ascending="true" name="id_tipo_modelo_documento"/>
+         </index>
+         <index name="tb_variavel_tipo_modelo_unq" unique="true">
+            <column ascending="true" name="id_variavel"/>
+            <column ascending="true" name="id_tipo_modelo_documento"/>
+         </index>
+      </table>
+      <table name="vs_situacao_processo" remarks="" schema="core" type="VIEW">
+         <column autoUpdated="false" digits="0" id="0" name="id_situacao_processo" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="1" name="nm_pooled_actor" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="2" name="nm_fluxo" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="3" name="nm_tarefa" nullable="true" remarks="" size="255" type="varchar"/>
+         <column autoUpdated="false" digits="0" id="4" name="id_tarefa" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_tarefa" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="tb_tarefa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="5" name="id_caixa" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_caixa" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="tb_caixa"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="6" name="nm_caixa" nullable="true" remarks="" size="104" type="varchar100"/>
+         <column autoUpdated="false" digits="0" id="7" name="id_processo" nullable="true" remarks="" size="10" type="id">
+            <parent column="id_processo" foreignKey="Implied Constraint" implied="true" onDeleteCascade="false" table="tb_processo"/>
+         </column>
+         <column autoUpdated="false" digits="0" id="8" name="id_process_instance" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="9" name="id_task_instance" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="10" name="id_task" nullable="true" remarks="" size="19" type="int8"/>
+         <column autoUpdated="false" digits="0" id="11" name="nm_actorid" nullable="true" remarks="" size="255" type="varchar"/>
+      </table>
+   </tables>
+</database>
