@@ -14,12 +14,12 @@
 -- =============================================================================
 
 WITH especie_bovina AS (
-    SELECT id_especie FROM client.tb_especie WHERE nm_especie ILIKE 'bovin%'   -- TODO
+    SELECT id_especie FROM db_dlsidagro_staging.client_tb_especie WHERE nm_especie ILIKE 'bovin%'   -- TODO
 ),
 
 eventos AS (
     SELECT id_estabelecimento_evento, COUNT(*) AS n_eventos_realizados
-    FROM client.tb_evento_agropecuario
+    FROM db_dlsidagro_staging.client_tb_evento_agropecuario
     WHERE dt_inicio_evento >= DATE '2025-12-01'             -- :data_inicio
       AND dt_inicio_evento <  DATE '2026-12-01'             -- :data_fim
     GROUP BY id_estabelecimento_evento
@@ -27,7 +27,7 @@ eventos AS (
 
 gtas AS (
     SELECT g.id_local_destino AS id_pessoa, COUNT(*) AS n_gta
-    FROM client.tb_gta g
+    FROM db_dlsidagro_staging.client_tb_gta g
     WHERE g.id_especie IN (SELECT id_especie FROM especie_bovina)
       AND g.st_gta NOT IN ('C', 'H', 'K', 'G', 'D')         -- TODO
       AND g.dt_emissao_gta >= DATE '2025-12-01'
@@ -47,11 +47,11 @@ SELECT
     cg.nr_longitude                AS "LONGITUDE",
     COALESCE(ev.n_eventos_realizados, 0) AS n_eventos_realizados,
     COALESCE(gt.n_gta, 0)                AS n_gta
-FROM client.tb_estabelecimento_evento ee
-LEFT JOIN client.tb_estab_evento_tipo tipo ON tipo.id_estab_evento_tipo = ee.id_estab_evento_tipo
-LEFT JOIN client.tb_pessoa_juridica pj     ON pj.id_pessoa_juridica = ee.id_pessoa_juridica
-LEFT JOIN client.tb_pessoa pe              ON pe.id_pessoa = pj.id_pessoa_juridica
-LEFT JOIN core.tb_municipio mun            ON mun.id_municipio = pe.id_municipio
-LEFT JOIN client.tb_coordenada_geografica cg ON cg.id_coordenada_geografica = pj.id_coordenada_geografica
+FROM db_dlsidagro_staging.client_tb_estabelecimento_evento ee
+LEFT JOIN db_dlsidagro_staging.client_tb_estab_evento_tipo tipo ON tipo.id_estab_evento_tipo = ee.id_estab_evento_tipo
+LEFT JOIN db_dlsidagro_staging.client_tb_pessoa_juridica pj     ON pj.id_pessoa_juridica = ee.id_pessoa_juridica
+LEFT JOIN db_dlsidagro_staging.client_tb_pessoa pe              ON pe.id_pessoa = pj.id_pessoa_juridica
+LEFT JOIN db_dlsidagro_staging.core_tb_municipio mun            ON mun.id_municipio = pe.id_municipio
+LEFT JOIN db_dlsidagro_staging.client_tb_coordenada_geografica cg ON cg.id_coordenada_geografica = pj.id_coordenada_geografica
 LEFT JOIN eventos ev ON ev.id_estabelecimento_evento = ee.id_estabelecimento_evento
 LEFT JOIN gtas gt    ON gt.id_pessoa = ee.id_pessoa_juridica;
